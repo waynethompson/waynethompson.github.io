@@ -7,82 +7,60 @@ tags: [dotnet, open-source, saas, wolverinefx, marten, react, postgresql, stripe
 permalink: /blog/2026/LibreSharp-SaaS-Starter/
 ---
 
-Every SaaS app starts with the same few months of work that has nothing to do with the product: sign-up and login, email confirmation, password resets, organisations and invitations, roles, plans and trials, Stripe webhooks, an admin back office, background jobs, and a deployment that doesn't cost a fortune. None of it is what your customers pay for, and all of it has to be there on day one.
+Every SaaS app starts with months of work that has nothing to do with the product. Sign-up and login, email confirmation, password resets, organisations and invitations, plans and trials, Stripe webhooks, an admin back office, background jobs. None of it is what customers pay for, and all of it has to exist on day one.
 
-In the .NET world, the usual way to skip that work has been a starter kit. The problem is that most of the good ones are paid, and even the free ones are often built on libraries that have since [gone commercial](/blog/2026/Introducing-LibreSharp/). So I built one that isn't: the **[LibreSharp SaaS Starter](https://github.com/LibreSharp/saas-starter)**, a `dotnet new` template for SaaS apps with no commercial licences anywhere in the stack.
+In .NET, the usual way to skip that work is a starter kit. Most of the good ones are paid, and plenty of the free ones are built on libraries that have since [gone commercial](/blog/2026/Introducing-LibreSharp/). So I built the **[LibreSharp SaaS Starter](https://github.com/LibreSharp/saas-starter)**: a `dotnet new` template for SaaS apps with no commercial licences anywhere in the stack.
 
 <!--more-->
 
----
+## Why .NET Needs One
 
-## Why .NET Needs This
+Other ecosystems have plenty of free, opinionated SaaS starters. .NET has far fewer, and the last couple of years made it worse.
 
-Other ecosystems have plenty of free, opinionated SaaS starters. .NET has fewer, and the gap has got worse over the last couple of years for two reasons.
+Paid starter kits fill most of the gap. Some of them are good, and if one suits you, buy it. But a student, a solo founder testing an idea, or a non-profit shouldn't need a licence before writing their first line of product code.
 
-**Paid starter kits fill the space.** There are good commercial .NET SaaS boilerplates, and if one suits you, buying it is a perfectly reasonable choice. But a student, a solo founder testing an idea, or a non-profit shouldn't need a licence before writing their first line of product code.
+The bigger problem is that the "default" .NET architecture went commercial. For years, templates and tutorials taught MediatR for in-process messaging, MassTransit for the bus and outbox, AutoMapper for mapping and FluentAssertions in the tests. All four are now commercial. A template built on that stack isn't really free, even if its own code is MIT. You find out when you pass a revenue limit or need a security patch.
 
-**The "default" .NET stack went commercial.** The architecture most .NET templates and tutorials taught for years was MediatR for in-process messaging, MassTransit for the message bus and outbox, AutoMapper for mapping, and FluentAssertions in the tests. All four now have commercial licences. A template built on that stack can't really call itself free, even if its own code is MIT licensed, because the moment you go past a revenue limit or need a security patch, you're paying for dependencies you never chose.
+I wanted a template that covers the real SaaS plumbing rather than just a login page and a to-do list. Every dependency had to be free and open source. And it needed security, observability, tests and a cheap deployment path built in from the start.
 
-What was missing was a template that is:
+## The Stack
 
-- **Comprehensive:** it covers the real SaaS plumbing, not just a login page and a to-do list.
-- **Completely free:** MIT licensed, and every dependency is free and open source too.
-- **Production-minded:** security, observability, tests, and a cheap deployment path are built in rather than left as an exercise.
+It's a single deployable ASP.NET Core host with a React frontend. The README describes it as doing *"the jobs often given to MediatR (in-process messaging) and MassTransit (message bus and transactional outbox) with Wolverine, on a stack of free, open-source libraries."*
 
-## What's in the Stack
+The backend is **.NET 11** with [WolverineFx](https://wolverinefx.net/). Wolverine handles the HTTP endpoints, organised as vertical slices, and also the messaging: durable local queues, a transactional outbox and scheduled messages. Data lives in **PostgreSQL**, through either **Marten** (the default, with event sourcing) or **EF Core**. You pick when you create the project.
 
-The starter is a single deployable ASP.NET Core host with a React frontend. In the README's own words, it *"does the jobs often given to MediatR (in-process messaging) and MassTransit (message bus and transactional outbox) with Wolverine, on a stack of free, open-source libraries."*
+The frontend is **React, Vite and TypeScript** with Tailwind CSS and shadcn/ui. It uses React Router in framework mode, so public pages like pricing are pre-rendered. TanStack Query handles data, and the API client is generated from the backend's OpenAPI spec, so the types always match.
 
-**Backend**
-- **.NET 11**, with [WolverineFx](https://wolverinefx.net/) HTTP endpoints organised as vertical slices
-- Wolverine for messaging as well: durable local queues, a transactional outbox, and scheduled messages
-- **PostgreSQL** through either **Marten** (the default, with event sourcing) or **EF Core**, chosen when you create the project
-- FluentValidation, SignalR via Wolverine, and a Scalar API reference in development
+Around that:
 
-**Frontend**
-- **React + Vite + TypeScript**, with **Tailwind CSS** and **shadcn/ui**
-- React Router in framework mode, with public pages such as pricing pre-rendered
-- TanStack Query, plus a typed API client generated from the backend's OpenAPI spec (`npm run gen:api`)
+- Auth is ASP.NET Core Identity with short-lived JWTs and rotating refresh tokens, plus Google, GitHub and passkey sign-in.
+- Billing is Stripe via Stripe.net, behind an `IPaymentProvider` interface.
+- Email goes out through the outbox with MailKit, and Mailpit catches it locally.
+- Observability is OpenTelemetry, with an optional Aspire dashboard.
+- Testing uses xUnit, Alba and Testcontainers against real Postgres on the backend, Vitest and MSW on the client, and Playwright end to end.
+- Production is a container plus docker-compose with PostgreSQL and Caddy for automatic HTTPS.
 
-**Everything else**
-- **Auth:** ASP.NET Core Identity with short-lived JWTs, rotating refresh tokens with reuse detection, Google and GitHub sign-in, and passkeys
-- **Billing:** Stripe via Stripe.net, behind an `IPaymentProvider` interface
-- **Email:** MailKit, sent through the outbox, with Mailpit for local development
-- **Observability:** OpenTelemetry traces, metrics, and logs, health checks, and an optional Aspire dashboard
-- **Testing:** xUnit, Alba, and Testcontainers against real Postgres for the backend; Vitest, React Testing Library, and MSW for the client; Playwright for end-to-end tests
-- **Production:** container publishing, plus docker-compose with PostgreSQL and Caddy for automatic HTTPS
+The roadmap has a short "keep out" list, and it reads *"paid tooling and commercial UI kits"*.
 
-The roadmap explicitly keeps out *"paid tooling and commercial UI kits"*.
+## What You Get
 
-## What You Get Out of the Box
+The SaaS-specific features are what make this more than a web app template.
 
-This is the part that makes it a SaaS template rather than a web app template.
+Accounts cover the boring essentials: confirmation emails, password resets, lockout, account deletion and a "Download your data" export. Every account gets its own **organisation**, and users can create more, invite people by email and switch between them. Roles are Owner, Admin and Member, and an organisation always has at least one owner.
 
-**Accounts.** Email confirmation, password reset, confirmed email changes, account settings, lockout, notifications (in-app via SignalR and by email, with one-click unsubscribe), account deletion, and a "Download your data" export.
+**Billing** is the part I'd most hate to build from scratch. Plans are defined in code with versioned prices per currency, so existing customers keep their price when you raise it. New sign-ups get a 14-day trial of the top plan, then drop to the free plan. Limits are enforced in the API with a warning at 80%, and Stripe webhooks are processed from a durable queue so a slow handler doesn't lose events. Downgrades never delete data.
 
-**Organisations.** Every account gets its own organisation. Users can create more, invite people by email, and switch between them in the header. Roles are Owner, Admin, and Member, and there's always at least one owner. Tenancy is handled by Wolverine's conjoined tenancy with Marten or a global query filter with EF Core.
+There's also an `/admin` back office with users, an audit log, a dead-letter queue you can replay, and a customer dashboard showing MRR, trials ending and failed payments. On top of that come per-organisation API keys, outgoing signed webhooks, and an MCP endpoint so AI agents can work with your app.
 
-**Billing.** A plan catalogue in code with versioned prices per currency, so existing customers keep their price when you change it. There's a public pricing page, a reverse trial (14 days on the top plan, then the free plan), plan limits enforced in the API with a warning at 80%, Stripe Checkout and the customer portal, and signed webhooks processed from a durable queue. Downgrades never delete data.
-
-**Back office.** An `/admin` area with users, roles, sessions, and an audit log, a dead-letter queue you can replay from, a customer dashboard (MRR, trials ending, failed payments), per-organisation management, and feature flags.
-
-**Integrations.** Per-organisation API keys (hashed, scoped, rate limited, rotatable), outgoing signed webhooks with retries and logs, incoming Standard Webhooks, encrypted per-organisation secrets, and an MCP endpoint so AI agents can work with your app.
-
-**Security.** A strict Content Security Policy, security headers, HSTS, rate limiting on auth endpoints, and startup checks that refuse to run in production with a weak signing key.
-
-And because it's a template rather than a framework, all of this is just code in your repo, which you can change or delete.
+The [README](https://github.com/LibreSharp/saas-starter) has the full list, including the security setup. It's all plain code in your repo, so you can change or delete any of it.
 
 ## Getting Started
 
-You need the .NET 11 SDK, Node.js 22.22 or later, and Docker. Install the template from NuGet:
+You'll need the .NET 11 SDK, Node.js 22.22 or later, and Docker.
 
 ```bash
 dotnet new install LibreSharp.Templates.SaasStarter
-```
 
-Create a project and start the database and local mail server:
-
-```bash
 dotnet new saas-starter -n MyApp
 cd MyApp
 docker compose up -d          # starts Postgres and Mailpit
@@ -90,7 +68,7 @@ cd src/Client && npm install
 cd ../MyApp && dotnet run
 ```
 
-Then, in a second terminal, start the frontend:
+Then start the frontend in a second terminal:
 
 ```bash
 cd MyApp/src/Client
@@ -99,7 +77,7 @@ npm run dev                    # http://localhost:5173, proxies /api/* to the AP
 
 In development you can sign in with `demo@example.com` / `Demo123!`.
 
-The template has three options, so you only generate what you need:
+Three options control what gets generated:
 
 | Option | Values | Default |
 |---|---|---|
@@ -107,46 +85,29 @@ The template has three options, so you only generate what you need:
 | `--Auth` | `none`, `identity`, `saas` | `saas` |
 | `--IncludeTests` | `true`, `false` | `true` |
 
-For example, a simpler app with EF Core and accounts but no organisations or billing:
+So for EF Core with accounts but no organisations or billing:
 
 ```bash
 dotnet new saas-starter -n MyApp --Persistence efcore --Auth identity
 ```
 
-CI generates and tests all 12 option combinations on every push, including integration tests against Postgres, a container build, Playwright end-to-end tests, and a production publish-and-start check. Each generated app also gets its own `docs/` folder covering only the options you picked, along with `CLAUDE.md` and `AGENTS.md` files so AI coding assistants understand the project from the start.
+CI generates all 12 option combinations on every push and runs the integration tests, a container build, the Playwright tests, and a production publish-and-start check against each. Each generated app gets its own `docs/` folder covering only the options you picked. It also comes with `CLAUDE.md` and `AGENTS.md` files, so AI coding assistants understand the project from the first prompt.
 
 ## Where It's Up To
 
-It's early. Version 0.5.0 is the latest release, and it's a community template, not an official WolverineFx/JasperFx package. The README is upfront about the current limitations:
+It's early. Version 0.5.0 is the latest, and it's a community template, not an official WolverineFx/JasperFx package. The README lists the known limitations up front.
 
-- Tokens are signed with an HS256 shared secret; RS256/JWKS isn't included yet.
-- Tokens are kept in memory, so reloading the page signs you out.
-- There's no TOTP two-factor authentication yet (passkeys are supported).
-- The app runs as a single instance; scaling out needs a SignalR backplane and shared rate limits.
+Tokens are signed with an HS256 shared secret for now, and because they're kept in memory, reloading the page signs you out. There's no TOTP two-factor yet, although passkeys work. It also runs as a single instance, so scaling out would need a SignalR backplane and shared rate limits.
 
-The roadmap for v0.6 includes file uploads to S3-compatible storage, an `--aspire` option, and an option to keep tokens in session storage, with translations and extension points to follow. One open question is which cheap host the deployment guide should target first: a VPS with Docker Compose and Caddy, or a platform like Fly.io or Railway.
+Next up for v0.6 is file uploads to S3-compatible storage, an `--aspire` option, and session-storage tokens. Translations and extension points will follow. There's an open question about which cheap host the deployment guide should target first: a VPS with Docker Compose and Caddy, or something like Fly.io or Railway. Opinions welcome.
 
 ## Free Isn't the Same as Unsupported
 
-As I wrote in the [LibreSharp post](/blog/2026/Introducing-LibreSharp/), the long-term fix for .NET's licensing churn isn't another list or another template. It's a community that supports the open source it depends on.
+This template stands on a lot of other people's work. The Wolverine and Marten maintainers at JasperFx did most of the heavy lifting, along with the shadcn/ui and React Router teams and the authors of Alba, Testcontainers and MailKit. If the starter saves you a few months, pass some of that on to them. Sponsor them, contribute, or pay for commercial support where they offer it.
 
-This template stands on the work of a lot of people: the Wolverine and Marten maintainers at JasperFx, the shadcn/ui and React Router teams, and the authors of Alba, Testcontainers, MailKit, and every other library in the stack. If the starter saves you a few months, consider passing some of that value on to them by sponsoring them, contributing, or paying for commercial support where they offer it.
-
-And if you want to help the starter itself:
-
-- **Try it and open issues.** Suggestions are welcome as [GitHub issues](https://github.com/LibreSharp/saas-starter/issues), especially from anyone who has shipped a real SaaS app on .NET.
-- **Send pull requests.** `docs/CONTRIBUTING.md` covers the repo layout, how conditional template code works, and how to test a change across the option combinations.
-- **Star the repo.** It helps other .NET developers find a free option before they reach for a paid one.
-
----
-
-## Wrapping Up
-
-Building a SaaS product is hard enough without first rebuilding auth, organisations, billing, and an admin panel, or paying for the privilege of skipping it. The LibreSharp SaaS Starter gives .NET developers a comprehensive, MIT-licensed starting point on a stack where every dependency is free and open source.
+For the starter itself, [GitHub issues](https://github.com/LibreSharp/saas-starter/issues) are the place for suggestions. I'd especially like to hear from anyone who has shipped a real SaaS app on .NET and can tell me what's missing. Pull requests are welcome too. `docs/CONTRIBUTING.md` explains how the conditional template code works and how to test a change across the option combinations. And if you think it's useful, a star helps other .NET developers find it before they reach for a paid kit.
 
 ```bash
 dotnet new install LibreSharp.Templates.SaasStarter
 dotnet new saas-starter -n MyApp
 ```
-
-Go build the part your customers actually pay for.
