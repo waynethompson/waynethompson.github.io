@@ -172,7 +172,7 @@ a:focus {
     border-bottom: 1px solid var(--site-border);
 }
 
-/* editor-tab: a signature nod to the "code" in "Code, Cloud & CTO Insights" --
+/* editor-tab: a signature nod to the code behind "Notes from my builds" --
    card headers read like an IDE tab strip instead of a plain title bar */
 .editor-tab {
     display: flex;
