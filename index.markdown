@@ -3,5 +3,5 @@
 # To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 
 layout: home
-title: "Notes from my builds"
+title: "Code, Cloud, & Startup CTO Insights"
 ---
