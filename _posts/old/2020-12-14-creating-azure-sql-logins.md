@@ -5,6 +5,10 @@ date:   2020-12-14 12:32:00 +1000
 categories: [azure, sql]
 tags: [data, sql, azure]
 permalink: /blog/creating-azure-sql-logins-users-that-easily-replicate-to-all-databases/
+image:
+  path: /assets/images/og/creating-azure-sql-logins.png
+  width: 1200
+  height: 630
 ---
 
 Creating Azure SQL logins and database users is fairly simple.

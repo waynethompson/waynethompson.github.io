@@ -5,6 +5,10 @@ date:   2026-11-27 12:00:00 +1000
 categories: [dotnet, open-source]
 tags: [dotnet, open-source, licensing, nuget, automapper, mediatr, masstransit, fluentassertions, libresharp]
 permalink: /blog/2026/Introducing-LibreSharp/
+image:
+  path: /assets/images/og/introducing-libresharp.png
+  width: 1200
+  height: 630
 ---
 
 If you've built anything in .NET in the last ten years, you've almost certainly used AutoMapper, MediatR, FluentAssertions or MassTransit. They were so standard that people added them to new projects on autopilot. As of 2026, all four are commercial.
@@ -25,7 +29,7 @@ Lumping a maintenance fee in with a full relicense is unfair to the maintainers 
 
 ## Why a List Was Needed
 
-The awkward part is how teams find out. Usually it's a routine package bump that quietly changes the licence, or a security fix that only ships in the paid version. By then the package is everywhere in the codebase, nobody budgeted for it, and someone has to decide something by Friday.
+The awkward part is how teams find out. Usually it's a routine package bump that changes the licence with little warning, or a security fix that only ships in the paid version. By then the package is everywhere in the codebase, nobody budgeted for it, and someone has to decide something by Friday.
 
 At that point you want three answers: what changed, what was the last free version, and what can I use instead? That information was scattered across GitHub issues, blog posts, Reddit threads and README diffs. LibreSharp puts it in one table. A few rows from it:
 

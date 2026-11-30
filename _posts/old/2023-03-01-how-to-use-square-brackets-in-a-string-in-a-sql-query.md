@@ -5,6 +5,10 @@ date:   2023-03-01 19:00:00 +1000
 categories: [programming, databases]
 tags: [data, sql, sql server]
 permalink: /blog/how-to-use-square-brackets-in-a-string-in-a-sql-query/
+image:
+  path: /assets/images/og/how-to-use-square-brackets-in-a-string-in-a-sql-query.png
+  width: 1200
+  height: 630
 ---
 
 In SQL, square brackets play a significant role in various scenarios, including escaping table and column names. However, due to their special meaning, SQL Server doesn't interpret them as usual when they appear within a string. This article aims to shed light on the usage of square brackets in SQL and provide a practical example of escaping them within a string.

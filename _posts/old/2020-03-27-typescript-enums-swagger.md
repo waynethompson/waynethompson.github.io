@@ -5,6 +5,10 @@ date:   2020-03-27 15:51:00 +1000
 categories: [typescript, swagger, development]
 tags: [development, nswag]
 permalink: /blog/how-to-remove-x-powered-by-header-in-net-core/
+image:
+  path: /assets/images/og/typescript-enums-swagger.png
+  width: 1200
+  height: 630
 ---
 
 We have been generating typescript classes and data clients for our angular application with NSwag by by pointing it at our AspNetCore api swagger documentation which was generated using swashbuckle.

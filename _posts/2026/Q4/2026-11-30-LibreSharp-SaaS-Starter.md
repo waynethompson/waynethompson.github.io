@@ -5,6 +5,10 @@ date:   2026-11-30 12:00:00 +1000
 categories: [dotnet, open-source]
 tags: [dotnet, open-source, saas, wolverinefx, marten, react, postgresql, stripe, dotnet-new, libresharp]
 permalink: /blog/2026/LibreSharp-SaaS-Starter/
+image:
+  path: /assets/images/og/libresharp-saas-starter.png
+  width: 1200
+  height: 630
 ---
 
 Every SaaS app starts with months of work that has nothing to do with the product. Sign-up and login, email confirmation, password resets, organisations and invitations, plans and trials, Stripe webhooks, an admin back office, background jobs. None of it is what customers pay for, and all of it has to exist on day one.

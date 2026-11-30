@@ -5,6 +5,10 @@ date:   2024-03-19 22:00:00 +1000
 categories: [data, machine-learning]
 tags: [data, machine-learning, csharp, statistics]
 permalink: /blog/linear-regression-in-csharp/
+image:
+  path: /assets/images/og/linead-regression-with-c.png
+  width: 1200
+  height: 630
 ---
 
 

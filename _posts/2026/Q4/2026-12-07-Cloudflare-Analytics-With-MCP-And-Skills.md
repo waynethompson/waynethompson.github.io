@@ -5,6 +5,10 @@ date:   2026-12-07 12:00:00 +1000
 categories: [ai, tooling]
 tags: [cloudflare, analytics, web-analytics, google-analytics, ga4, mcp, claude-code, skills, ai, privacy, seo]
 permalink: /blog/2026/Cloudflare-Analytics-With-MCP-And-Skills/
+image:
+  path: /assets/images/og/cloudflare-analytics-with-mcp-and-skills.png
+  width: 1200
+  height: 630
 ---
 
 While tidying up this blog's SEO last week, I found something embarrassing in the page header: a Universal Analytics tag. Google stopped processing Universal Analytics data in July 2023, so for more than three years this site has been sending page views nowhere. I had to choose what replaces it, and the way I'd actually use the data has changed since I last set up analytics.
@@ -66,7 +70,7 @@ Cloudflare also publishes a set of agent skills and a Claude Code plugin (`cloud
 
 ## Turning a Question Into a Skill
 
-Asking ad hoc questions is useful. The bigger win is turning the questions you ask every week into a skill. I wrote about [the difference between instructions, skills and agents](/blog/2026/Instructions-Skills-and-Agents/) earlier this year. A weekly traffic report is a textbook skill: a repeatable task with a known shape that Claude should only load when it's needed.
+Ad hoc questions are useful, but the questions you ask every week are better turned into a skill. I wrote about [the difference between instructions, skills and agents](/blog/2026/Instructions-Skills-and-Agents/) earlier this year. A weekly traffic report fits the definition well: a repeatable task with a known shape that Claude should only load when it's needed.
 
 A minimal version looks like this:
 
@@ -145,5 +149,3 @@ Cloudflare sees them at the edge, because every request passes through it. Its A
 | Want to know which AI crawlers read your content | Cloudflare (AI Crawl Control); no JavaScript tool can see them |
 
 For this blog, I'm replacing the dead Universal Analytics tag with Cloudflare Web Analytics and a weekly-traffic skill. It's free, needs no cookie banner, and the answers come to me instead of me going to a dashboard. I'll keep GA4 in mind for the [LibreSharp SaaS Starter](/blog/2026/LibreSharp-SaaS-Starter/), where sign-ups and trial conversions matter, and where seeing AI referrals in one place would be worth the cookie banner.
-
-The bigger shift is less about which tool you pick and more about how you use it. Analytics used to mean a dashboard you checked when you remembered. With an MCP server and a skill, it becomes a question you can ask at any time, answered with context from your own code and content. That's worth more than any chart I've ever clicked through.

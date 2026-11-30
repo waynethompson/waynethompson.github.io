@@ -5,6 +5,10 @@ date:   2019-03-21 08:59:00 +1000
 categories: [git, development]
 tags: [git, development]
 permalink: /blog/export-git-log-history-to-a-text-file/
+image:
+  path: /assets/images/og/export-git-history.png
+  width: 1200
+  height: 630
 ---
 
 

@@ -5,32 +5,30 @@ date:   2026-05-04 12:00:00 +1000
 categories: [dotnet, architecture]
 tags: [dotnet, cqrs, mediatr, servicestack, wolverinefx, architecture, webapi]
 permalink: /blog/2026/Choosing-Your-DotNet-API-Strategy/
+image:
+  path: /assets/images/og/choosing-your-dotnet-api-strategy.png
+  width: 1200
+  height: 630
 ---
+Building a .NET web API in 2026 involves more than choosing between controllers and Minimal APIs. You also have to decide how requests flow through to your business logic. Three approaches come up again and again: **MediatR with CQRS**, **ServiceStack**, and **WolverineFX**.
 
-Building a .NET web API in 2026 isn't just about choosing between Controllers or Minimal APIs anymore. It's about how you manage the flow of data and logic through your application. Three approaches dominate the conversation: the classic **MediatR with CQRS**, the high-performance **ServiceStack**, and the modern challenger **WolverineFX**.
-
-This post came out of research I was doing while starting a few new projects and evaluating the best .NET 10 and React templates. The more I dug in, the more I realised the architectural decision around how you handle requests is just as important as any other tech choice.
+This post came out of research I was doing while starting a few new projects and evaluating .NET 10 and React templates. The more I dug in, the more I realised that how you handle requests shapes the codebase as much as any other early decision.
 
 <!--more-->
 
-Here's a breakdown of how they stack up.
-
----
-
 ## The Comparison at a Glance
 
-| Feature | CQRS + MediatR | ServiceStack | WolverineFX |
+| | CQRS + MediatR | ServiceStack | WolverineFX |
 |---|---|---|---|
-| **Philosophy** | Decoupling & Clean Architecture | Message-based productivity | Low-ceremony & durable messaging |
-| **Boilerplate** | High (many files/classes) | Low (all-in-one ecosystem) | Very Low (uses convention) |
-| **Async Messaging** | Needs a 3rd party (e.g. MassTransit) | Built-in Service Client | Built-in (Inbox/Outbox patterns) |
-| **Performance** | Standard (reflection-heavy) | High (optimised serialisation) | Very High (source generators) |
+| **Approach** | Mediator pattern, Clean Architecture | Message-based services, all-in-one framework | Convention-based handlers plus durable messaging |
+| **Boilerplate** | High: a request, handler and often a validator per operation | Low | Very low |
+| **Async messaging** | Needs another library, such as MassTransit | Built-in service clients and MQ support | Built in, with inbox and outbox |
+| **Performance** | Fine for most apps; some reflection and allocation per call | High | High: handler code is generated, not reflected |
+| **Licence** | Commercial since July 2025 (12.5.0 was the last free version) | Commercial beyond the free tier | Open source (MIT) |
 
----
+## CQRS + MediatR
 
-## 1. The Industry Standard: CQRS + MediatR
-
-MediatR is the "safe" choice. It implements the Mediator pattern, allowing your API controllers or Minimal API endpoints to send a **Request** object and receive a **Response** without knowing who handles it.
+MediatR implements the mediator pattern. An endpoint sends a request object and gets a response back without knowing which handler deals with it.
 
 ```csharp
 // Command
@@ -52,17 +50,15 @@ app.MapPost("/orders", async (CreateOrderCommand cmd, IMediator mediator) =>
     Results.Ok(await mediator.Send(cmd)));
 ```
 
-**The Pro:** It forces a strict separation of concerns. Your business logic stays out of your controllers, and every operation has a clear, discoverable handler.
+Its strength is structure. Business logic stays out of controllers, and every operation has one handler you can find by name. That's why it became the default in Clean Architecture and Domain-Driven Design codebases, and why almost every .NET developer has used it.
 
-**The Con:** It can feel like "class explosion." A non-trivial application will end up with a separate file for every Command, Query, and Handler in the system. The reliance on reflection also adds some overhead.
+The cost is ceremony. A real application ends up with a command or query class, a handler and usually a validator for every operation, and you'll still need something like MassTransit for anything asynchronous. The other change is the licence: MediatR [went commercial in July 2025](/blog/2026/Introducing-LibreSharp/), so new projects either pay or stay on 12.5.0, the last free version. MassTransit followed in January 2026.
 
-**Best For:** Teams following **Clean Architecture** or **Domain-Driven Design (DDD)** where decoupling is the top priority and a large community ecosystem matters.
+It still makes sense where a large team already knows it, the codebase is built around it, and a licence fee is a non-issue.
 
----
+## ServiceStack
 
-## 2. The Productivity Powerhouse: ServiceStack
-
-ServiceStack is an entire ecosystem, not just a library. It's opinionated, fast, and designed to minimise the friction between the server and the client.
+ServiceStack is a whole framework rather than a library. A single request DTO defines the route, the input and the response type.
 
 ```csharp
 // One class defines the request, response, and route
@@ -84,17 +80,13 @@ public class OrderService : Service
 }
 ```
 
-**The Pro:** It provides everything out of the box - authentication, caching, and auto-generated typed clients - without the overhead of piecing together multiple libraries. The auto-generated client support for TypeScript and C# is a genuine productivity win for full-stack teams.
+You get authentication, validation, caching and auto-generated typed clients without assembling them yourself. The generated TypeScript and C# clients save a lot of glue code for full-stack teams, because the client always matches the API.
 
-**The Con:** It is a **commercial product** for teams beyond the free tier, and it has a distinct "ServiceStack way" of doing things that diverges from standard Microsoft ASP.NET Core idioms. Onboarding developers familiar with standard MVC patterns has a learning curve.
+The trade-offs are the licence and the learning curve. It's a commercial product beyond the free tier, and it has its own way of doing things that differs from standard ASP.NET Core. Developers coming from MVC need time to adjust. It suits small to mid-sized teams that want one consistent framework from the API through to the client, and are happy to pay for it.
 
-**Best For:** Small to mid-sized teams that want to move fast, avoid glue code, and want a consistent end-to-end story from the API to the client-side DTOs.
+## WolverineFX
 
----
-
-## 3. The Modern Contender: WolverineFX
-
-Wolverine (from the JasperFx family) is the newest of the three, designed to be what MediatR would look like if it were built today for a cloud-native world. It acts as both a **command bus** and a **message broker**, with a focus on low ceremony and high performance.
+Wolverine, from the JasperFx family that also maintains Marten, works as both an in-process command bus and a message broker integration. Handlers are found by naming convention, with no interfaces to implement.
 
 ```csharp
 // No interface needed - Wolverine finds handlers by convention
@@ -116,24 +108,12 @@ public static class CreateOrderHandler
 app.MapPost("/orders", (CreateOrder cmd, IMessageBus bus) => bus.InvokeAsync(cmd));
 ```
 
-**The Pro:** It uses **Source Generators** to eliminate the performance cost of reflection used by MediatR. It also includes **Durable Messaging** with built-in Inbox/Outbox patterns, making it straightforward to build systems that don't lose data if a service crashes - a feature that would require a separate library like MassTransit to achieve with MediatR.
+Rather than resolving handlers through reflection on every call, Wolverine generates the code that wires each handler together, either at startup or ahead of time as part of the build. It also has durable messaging built in, with an inbox and outbox, so messages aren't lost if the process crashes. With MediatR that needs a second library.
 
-**The Con:** The community is significantly smaller than MediatR's, and there are fewer "how-to" guides and StackOverflow answers to lean on. Being newer also means patterns and best practices are still maturing.
+The downside is a smaller community. There are fewer guides and Stack Overflow answers, and patterns are still settling. It fits best when you're building event-driven systems or need reliable background processing, and you're comfortable learning from the docs and the JasperFx Discord rather than from blog posts.
 
-**Best For:** Developers who want **maximum performance** and are building **Event-Driven Architectures** or microservices where reliable, durable messaging is a first-class requirement.
+## What I Chose
 
----
+For a large team already standardised on MediatR, staying put is reasonable, as long as the licence cost is accepted. ServiceStack is the strongest option if you want one framework to cover the API and its clients. Wolverine is the one to look at if you need messaging and background work, or if you're starting fresh and don't want a licence fee.
 
-## Final Verdict: Which Should You Use?
-
-There's no universally correct answer, but here's a practical decision tree:
-
-- **Go with MediatR** if you are in an enterprise environment where Clean Architecture is the standard, you have a large team, and community support and available talent are key factors.
-
-- **Go with ServiceStack** if you want a refined, industrial-grade framework that handles everything from the API layer to auto-generated client-side DTOs with minimal plumbing, and the commercial licence fits your budget.
-
-- **Go with WolverineFX** if you want to be on the cutting edge of .NET performance, need built-in tools for asynchronous messaging and background processing, and are comfortable being an early adopter of a less-established ecosystem.
-
-All three are production-ready choices. The decision comes down to your team's priorities: **community and convention**, **end-to-end productivity**, or **performance and native messaging**.
-
-So what did I go with? For my new projects, I chose **WolverineFX**. The promise of source generator performance and built-in durable messaging was too compelling to ignore, especially as I build more event-driven systems. However, I still have a soft spot for MediatR and a penchant for ServiceStack. It can be really hard to break old habits and patterns, but the .NET ecosystem is evolving rapidly, and it's exciting to see new tools that challenge the status quo.
+For my new projects, I chose **WolverineFX**. The generated handler code and built-in durable messaging won me over, especially as I build more event-driven systems. I still have a soft spot for MediatR and a lot of respect for ServiceStack, and old habits are hard to break. But it's good to see new tools in the .NET ecosystem challenging the defaults.

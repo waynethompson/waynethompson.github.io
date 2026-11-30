@@ -5,6 +5,10 @@ date:   2026-11-23 12:00:00 +1000
 categories: [ai, tooling, design]
 tags: [claude, claude-code, design, ui, mcp, playwright, shadcn, developer-tools]
 permalink: /blog/2026/Improving-Claude-Code-For-Design/
+image:
+  path: /assets/images/og/improving-claude-code-for-design.png
+  width: 1200
+  height: 630
 ---
 
 Ask Claude Code to "build a landing page" with nothing else to go on and you'll get the landing page everyone has seen a hundred times. Centred hero, a gradient, three feature cards, and a pile of raw Tailwind `div`s. It works. It also has no taste, because nothing in its setup gave it any.
@@ -35,7 +39,7 @@ I'd use it for marketing pages, where looking premium matters more than matching
 
 ### Official shadcn/ui MCP
 
-The [shadcn/ui MCP server](https://ui.shadcn.com/docs/mcp) lets Claude browse and install official shadcn components and full blocks like dashboards, auth screens and sidebars. The real win is accuracy. Claude reads the current registry instead of remembering an older version, so you're not debugging a `variant` that was renamed two releases ago.
+The [shadcn/ui MCP server](https://ui.shadcn.com/docs/mcp) lets Claude browse and install official shadcn components and full blocks like dashboards, auth screens and sidebars. Its main benefit is accuracy: Claude reads the current registry instead of remembering an older version, so you're not debugging a `variant` that was renamed two releases ago.
 
 ```bash
 npx shadcn@latest mcp init --client claude
@@ -118,7 +122,7 @@ A brand-new design needs more structure than that.
 
 ## Workflow: Creating a New Design
 
-The biggest mistake is letting Claude start building straight away. Whatever it builds first quietly becomes the design. This is the order I'd follow instead.
+The biggest mistake is letting Claude start building straight away. Whatever it builds first becomes the design by default. This is the order I'd follow instead.
 
 ### Step 1: Write a design brief before any code
 

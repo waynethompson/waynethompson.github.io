@@ -5,6 +5,10 @@ date:   2026-12-02 12:00:00 +1000
 categories: [dotnet, architecture]
 tags: [dotnet, typescript, rust, nodejs, architecture, saas, libresharp]
 permalink: /blog/2026/Why-I-Still-Choose-DotNet/
+image:
+  path: /assets/images/og/why-i-still-choose-dotnet.png
+  width: 1200
+  height: 630
 ---
 
 If you only read tech Twitter, Hacker News and conference schedules, you'd think backend development has split into two camps. One writes everything in TypeScript, frontend to database, on Node, Bun or Deno. The other is rewriting the hot paths in Rust and posting the benchmark charts. .NET barely gets a mention.
@@ -43,7 +47,7 @@ Runtime speed is rarely what limits a product like this. What limits it is how q
 
 ASP.NET Core includes things that TypeScript backends usually assemble from separate packages. Identity, data protection, rate limiting, health checks, OpenAPI, output caching, dependency injection, configuration and structured logging all ship with the framework, from the same team, on the same release schedule.
 
-That matters more than it sounds. In a Node backend, each of those is a separate library with its own maintainer, its own release cadence and its own chance of being abandoned. I've written before about how much [package management](/blog/2026/Choosing-Your-JavaScript-Package-Manager/) shapes the JavaScript experience. A typical .NET backend has a much shorter dependency list, and most of what's on it comes from Microsoft or a few well-established projects. When you're responsible for security, a shorter list is a real advantage.
+In a Node backend, each of those is a separate library with its own maintainer, its own release cadence and its own chance of being abandoned. I've written before about how much [package management](/blog/2026/Choosing-Your-JavaScript-Package-Manager/) shapes the JavaScript experience. A typical .NET backend has a much shorter dependency list, and most of what's on it comes from Microsoft or a few well-established projects. When you're responsible for security, a shorter list is a real advantage.
 
 ### Durable messaging without extra infrastructure
 
@@ -79,7 +83,7 @@ I'd choose **TypeScript** for the backend when the team is frontend-heavy and no
 
 I'd choose **Rust** for anything where performance or resource use is the product: proxies, databases, game servers, high-volume data pipelines, embedded and systems code, or a service on a hot path that runs on thousands of machines. I'd also reach for it when a small part of a .NET system needs to be faster, rather than rewriting the whole thing.
 
-I'd also be honest about the weak spots in .NET. The open source ecosystem has had a rough couple of years, with several popular libraries [going commercial](/blog/2026/Introducing-LibreSharp/). That's exactly why I built LibreSharp, and it's a fair reason for people to be wary. The community is also smaller and more corporate than JavaScript's, so you'll find fewer tutorials for niche topics. And Microsoft's history still puts some developers off, even though the modern platform is open source and runs happily on Linux.
+I'd also be honest about the weak spots in .NET. The open source ecosystem has had a rough couple of years, with several popular libraries [going commercial](/blog/2026/Introducing-LibreSharp/). It's the reason I built LibreSharp, and it's a fair reason for people to be wary. The community is also smaller and more corporate than JavaScript's, so you'll find fewer tutorials for niche topics. And Microsoft's history still puts some developers off, even though the modern platform is open source and runs happily on Linux.
 
 ## The Industry Isn't Really Leaving
 

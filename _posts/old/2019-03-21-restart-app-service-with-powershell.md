@@ -5,6 +5,10 @@ date:   2019-03-21 10:33:00 +1000
 categories: [azure, development]
 tags: [powershell, azure, development]
 permalink: /blog/restarting-all-the-azure-app-services-in-a-resource-group-using-powershell/
+image:
+  path: /assets/images/og/restart-app-service-with-powershell.png
+  width: 1200
+  height: 630
 ---
 
 

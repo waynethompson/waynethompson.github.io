@@ -5,27 +5,28 @@ date:   2026-07-29 12:00:00 +1000
 categories: [ai, tooling]
 tags: [claude, github-copilot, ai-agents, prompt-engineering, developer-tools, context-window]
 permalink: /blog/2026/Instructions-Skills-and-Agents/
+image:
+  path: /assets/images/og/instructions-skills-and-agents.png
+  width: 1200
+  height: 630
 ---
+I keep running into the same setup when I look at how people configure their coding assistants: one giant instructions file with everything crammed into it. Coding standards, one-off workflows, edge-case rules that only apply once a month, all loaded into context on every request whether it's needed or not.
 
-I keep running into the same setup when I look at how people configure their coding assistants: one giant instructions file with everything crammed into it. Coding standards, one-off workflows, edge-case rules that only apply once a month - all of it loaded into context on every single request, whether it's needed or not.
-
-It's a habit, not a strategy, and it's an expensive one. Instructions, skills, and agents solve three different problems. Mix them up and you either bloat your context window with stuff you didn't need this turn, or you assume something will "just work" that was never going to trigger in the first place.
+That's a habit, not a strategy, and an expensive one. Instructions, skills and agents solve three different problems. Mix them up and you either fill your context window with things you didn't need this turn, or you expect something to happen automatically that was never going to trigger.
 
 <!--more-->
 
-Here's the actual distinction, stripped of the marketing language: it comes down to *when* content enters the model's context and *how long* it sticks around.
+The difference comes down to *when* content enters the model's context and *how long* it stays there:
 
 - **Instructions** load every turn, relevant or not.
-- **Skills** sit off to the side as a name and a one-line description until the model decides they're worth pulling in.
-- **Agents** hand the work off entirely - a separate context does the digging, and you only see what comes back.
+- **Skills** sit off to the side as a name and a one-line description until the model decides it needs them.
+- **Agents** take the work away entirely. A separate context does the digging, and you only see what comes back.
 
-Get the boundaries wrong and you'll notice it two ways: either your system prompt is so bloated there's no room left for the actual problem, or your assistant has no idea about a convention you were sure it would pick up automatically.
-
----
+Get the boundaries wrong and you'll notice in one of two ways. Either your system prompt is so large there's little room left for the actual problem, or the assistant ignores a convention you were sure it would pick up.
 
 ## 1. Instructions
 
-Instructions are static and always-on. They go into every request no matter what you're asking - `CLAUDE.md`, `.github/copilot-instructions.md`, a system prompt, doesn't matter which.
+Instructions are static and always on. They go into every request no matter what you're asking, whether they live in `CLAUDE.md`, `.github/copilot-instructions.md` or a system prompt.
 
 ```markdown
 # CLAUDE.md
@@ -34,22 +35,20 @@ Instructions are static and always-on. They go into every request no matter what
 - All API responses must use the ApiResult<T> wrapper
 ```
 
-**The Pro:** It's guaranteed to apply. There's no "the model decided this wasn't relevant" - if it's in instructions, it's in the prompt, every time.
+Their strength is certainty. If a rule is in the instructions, it's in the prompt every time, and there's no chance the model decided it wasn't relevant.
 
-**The Con:** Every token in that file gets paid for on every turn, including the vast majority of turns where it does nothing. A 3,000-token instructions file isn't a one-off cost - it's 3,000 tokens gone from every single exchange in a long session, and that adds up fast against real work like code and history.
+The cost is that every token is paid for on every turn, including the many turns where it does nothing. A 3,000-token instructions file isn't a one-off cost. It takes 3,000 tokens from every exchange in a long session, and that adds up quickly against the code and history you actually need in context.
 
-**Best For:** Rules that are genuinely universal - coding standards, hard safety constraints ("never force-push"), the stuff you'd want applied to 100% of tasks in the repo. If something only matters one time in ten, it doesn't belong here.
-
----
+So instructions should hold only the rules that apply to every task in the repo: coding standards, hard safety constraints ("never force-push"), and things you'd be annoyed to see ignored even once. If a rule matters one time in ten, it doesn't belong here.
 
 ## 2. Skills
 
-Skills invert the model. Instead of always loading, the model sees a short list of names and descriptions up front, and only pulls the full content in when it looks relevant to what's being asked. Claude's `Skill` tool and Copilot's reusable prompt files are both built on this idea, even if the plumbing underneath is different.
+Skills flip that around. The model sees a short list of names and descriptions up front, and only loads a skill's full content when it looks relevant to the request.
 
 ```markdown
 ---
 name: deploy-checklist
-description: Use when deploying to production - runs the pre-deploy verification steps
+description: Use when deploying to production. Runs the pre-deploy verification steps
 ---
 
 1. Run the full test suite
@@ -58,65 +57,55 @@ description: Use when deploying to production - runs the pre-deploy verification
 ...
 ```
 
-**The Pro:** Practically free when you're not using it. You pay for a one-line description until the moment a skill actually fires, at which point the full content loads for that turn only. That means you can build up dozens of specialised workflows without any of them taxing your always-on budget.
+When a skill isn't being used, it costs you its one-line description and nothing more. The full content loads only on the turn it's needed, so you can build up dozens of specialised workflows without them eating into your always-on budget.
 
-**The Con:** Nothing guarantees it fires. The model has to correctly guess relevance from a short description, and a vague or lazy description means a genuinely useful skill just never comes up - or the wrong one does. The name and description carry far more weight here than they do for instructions.
+The catch is that nothing guarantees a skill fires. The model has to judge relevance from that short description, and a vague one means a useful skill never comes up, or the wrong one does. The name and description matter far more for skills than for instructions.
 
-**Best For:** Things you reach for often but not constantly - a deployment checklist, a specific review rubric, a migration procedure specific to one repo. Anything conditional, not universal.
-
----
+Skills suit things you reach for often but not constantly: a deployment checklist, a review rubric, a migration procedure that only applies to one repo. Anything conditional rather than universal.
 
 ## 3. Agents
 
-Agents are delegation, not a way of keeping content out of context entirely. An agent can be pre-loaded with its own instructions - a frontend agent might already know which folder the app lives in, its component conventions, its build tooling - the same way `CLAUDE.md` primes your main session. The difference is *where* that context lives: it sits in the agent's own window, not yours, and all you get back is a summary. So the real question isn't whether context gets loaded, it's whose window it loads into.
+Agents are about delegation. An agent can have its own instructions, so a frontend agent might already know where the app lives, its component conventions and its build tooling, the same way `CLAUDE.md` primes your main session. The difference is *where* that context lives. It sits in the agent's own window, not yours, and all you get back is a summary. Context still gets loaded; it just loads into someone else's window.
 
 ```
 "Research how the auth middleware handles token refresh
 across the codebase, then report back in under 200 words."
-→ a fresh agent does the digging in its own context - the file
-  reads, the grep results, the dead ends - and you only see
+→ a fresh agent does the digging in its own context (the file
+  reads, the grep results, the dead ends), and you only see
   the summary at the end
 ```
 
-**The Pro:** It keeps the mess out of your main thread. Dozens of file reads and dead-end searches stay contained in the sub-agent's context; you only pay for the distilled answer. That's what makes a long, complicated session survivable without hitting a wall.
+That keeps the mess out of your main thread. Dozens of file reads and dead-end searches stay in the sub-agent's context, and you only pay for the answer. It's what makes a long, complicated session last without hitting the context limit.
 
-**The Con:** Whatever an agent knows about the codebase up front, it still starts cold on *your conversation* - it has no idea what you've already tried or ruled out unless you brief it, so a lazy prompt gets you a shallow, generic result. There's also a real cost and latency hit - spinning one up to answer something you could look up in ten seconds is usually the slower, more expensive option.
+But an agent starts cold on *your conversation*. It doesn't know what you've already tried or ruled out unless you tell it, so a thin prompt gets a shallow, generic result. Agents also cost time and tokens to start, so sending one to answer something you could look up in ten seconds is usually slower and more expensive.
 
-**Best For:** Open-ended digging that would otherwise flood your context with noise - broad codebase searches, multi-file investigations - and independent sub-tasks you can run in parallel. Not for anything you need an answer to before your very next move.
-
----
+Use agents for open-ended digging that would otherwise flood your context, such as broad codebase searches and multi-file investigations, and for independent sub-tasks you can run in parallel. Don't use them for something you need answered before your very next step.
 
 ## The Comparison at a Glance
 
-| Feature | Instructions | Skills | Agents |
+| | Instructions | Skills | Agents |
 |---|---|---|---|
-| **When loaded** | Every request, always | On demand, when judged relevant | Never loaded into your context at all |
-| **Context cost when unused** | Full cost, every turn | Basically nothing (one-line description) | None |
+| **When loaded** | Every request | On demand, when judged relevant | Never into your context |
+| **Context cost when unused** | Full cost, every turn | A one-line description | None |
 | **Context cost when used** | Same as always | Full skill content, that turn only | Just the summary that comes back |
-| **Reliability** | Guaranteed | Depends on the model guessing relevance correctly | Depends on how well you briefed it |
-| **Best for** | Rules that apply to everything | Workflows you use sometimes, not always | Exploration and parallel sub-tasks |
-| **Fails how** | Bloated context, crowds out real work | Silently never triggers | Slow and costly for trivial lookups; shallow if the prompt is thin |
+| **Reliability** | Guaranteed | Depends on the model judging relevance | Depends on how well you briefed it |
+| **Best for** | Rules that apply to everything | Workflows you use sometimes | Exploration and parallel sub-tasks |
+| **How it fails** | Bloated context crowds out real work | Silently never triggers | Slow and costly for trivial lookups; shallow if the prompt is thin |
 
----
+## Claude vs. GitHub Copilot
 
-## Claude vs. GitHub Copilot: Where They Actually Differ
+The three-layer split holds for both tools, but the details differ.
 
-The three-layer split holds for both tools, but the details underneath aren't the same.
+**Instructions** work much the same in both. Claude Code reads `CLAUDE.md` at a global (`~/.claude/CLAUDE.md`) and a project level, both loaded automatically. Copilot uses `.github/copilot-instructions.md` in the repo, plus personal custom instructions in VS Code or GitHub settings. Different file names, same always-injected behaviour.
 
-**Instructions** look almost identical either way. Claude Code reads `CLAUDE.md` at both a global (`~/.claude/CLAUDE.md`) and project level, both loaded automatically every time. Copilot spreads the same idea across `.github/copilot-instructions.md` at the repo level plus personal custom instructions in VS Code/GitHub settings. Different filenames, same "always injected" behaviour.
+**Skills** started as a Claude feature, but Copilot now supports them too. Copilot loads skills from `.github/skills` in the repo or `~/.copilot/skills` for personal ones, and it also reads `.claude/skills`, so one set of skills can serve both tools. Support varies by surface and IDE version, so check that the Copilot client your team uses picks them up before relying on it. Copilot's older reusable prompt files (`.github/prompts/*.prompt.md`) are still there, but you invoke those yourself, slash-command style, rather than the model finding them.
 
-**Skills is where they part ways.** Claude treats skills as their own first-class thing, separate from instructions - discoverable by name and description, scoped globally or per-project, picked up automatically when relevant. Copilot doesn't really have a matching feature. The nearest things are reusable **prompt files** (`.github/prompts/*.prompt.md`) and **custom chat modes**, but you mostly invoke those yourself, slash-command style, rather than the model discovering and loading them on its own. If you're coming over from Copilot, don't expect that auto-discovery behaviour to just be there - it isn't.
+**Agents** are where the tools differ most. Copilot's headline agent is the **cloud agent**: assign it a GitHub issue, it works in a cloud sandbox and eventually opens a pull request. That's a different shape from Claude's sub-agents, which run within a session, mostly for research and parallel digging, rather than owning an issue end to end. Copilot's in-editor agent mode is closer to Claude's main agentic loop, with one shared context throughout, than to Claude's sub-agent delegation.
 
-**Agents** diverge again. Copilot's headline agent feature is the **coding agent**: assign it a GitHub issue, it goes off and works in a cloud sandbox asynchronously, and eventually opens a PR. That's a different shape entirely from Claude's sub-agents, which run synchronously or in the background *within* a session, mostly for research and parallel digging rather than owning an issue end-to-end. Copilot's in-editor "agent mode" is closer to Claude's main agentic loop - multi-step, tool-using, one shared context throughout - than it is to Claude's sub-agent delegation.
+## How I Use Them
 
----
+- **Instructions** only get a rule if I'd be annoyed to see it ignored on *any* task in the repo. I keep the file short, because every line is a recurring cost.
+- **Skills** get anything that's a real, repeated workflow but isn't needed every time. I spend the extra five minutes on the name and description, because that's all the model has to find it by.
+- **Agents** get the open-ended questions that would otherwise fill my context with search noise, and work that can be split up and run at the same time. I don't use one for something a single file read would answer.
 
-## Final Verdict: How to Actually Use Them
-
-- **Instructions** only get something if you'd be annoyed at its absence on *every single task* in the repo. Keep the file short - every line is a recurring tax.
-
-- **Skills** get something if it's a real, repeated workflow, just not one you need on every task. Spend the extra five minutes on the name and description - that's the whole mechanism the model has to find it by.
-
-- **Agents** get the open-ended stuff - the kind of question that would otherwise fill your context with search noise, or work you can genuinely split up and run at the same time. Don't reach for one to answer something a single file read would settle.
-
-My own setup ended up small on purpose: a short `CLAUDE.md` with only hard rules, a growing pile of skills for anything workflow-shaped, and agents kept for the "go figure out how this works across the whole codebase" questions that used to chew through half my context window before I bothered separating the three properly. In another post I will go into how I use agent orchistration to keep a long-running session alive without hitting the context wall, but for now, just remember: instructions, skills, and agents are not interchangeable. Use them correctly and you'll save tokens, time, and frustration.
+My own setup ended up small on purpose: a short `CLAUDE.md` with only hard rules, a growing set of skills for anything workflow-shaped, and agents for the "go and figure out how this works across the whole codebase" questions that used to use up half my context window. In another post I'll cover how I use agent orchestration to keep a long-running session going without hitting the context limit.

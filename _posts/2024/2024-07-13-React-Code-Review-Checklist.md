@@ -1,90 +1,95 @@
 ---
 layout: post
-title:  "A React Frontend Code Review Checklist"
+title:  "A React Code Review Checklist"
 date:   2024-07-13 12:00:00 +1000
 categories: [engineering, react]
 tags: [react, code review, technical debt]
 permalink: /blog/React-Code-Review-Checklist/
+image:
+  path: /assets/images/og/react-code-review-checklist.png
+  width: 1200
+  height: 630
 ---
 
-For my own uses I thought I'd compile a checklist for code reviews for react frontends. So in this post, we'll go through a comprehensive checklist to ensure your React frontend code is up to par.
+I put this checklist together for my own use when reviewing React frontends. Some items are firm rules, such as the size limits and no `console.log`, and the rest are questions worth asking on every pull request. It sits alongside my [general code review checklist](/blog/The-Art-of-the-Code-Review/).
 
-1. Component Structure
-   - Are components properly divided and modular?
-   - Is there a clear separation of concerns?
-   - Are components kept reasonably small and focused?
-   - Components over 200 lines should be broken down into smaller components.
-   - JSX markup shouold be no more than 50 lines.
+## 1. Component Structure
 
-2. Props and State Management
-   - Are props being used correctly and consistently?
-   - No unused props are being passed.
-   - Is state managed efficiently? (Consider using hooks like useState or useReducer)
-   - Are there any unnecessary re-renders due to improper state management?
+- Does each component have one clear job?
+- Components over 200 lines should be split into smaller ones.
+- JSX markup should be no more than 50 lines.
 
-3. Performance Optimization
-   - Are heavy computations memoized using useMemo or useCallback?
-   - Is React.memo used appropriately for component memoization?
-   - Are large lists rendered efficiently (e.g., using virtualization)?
+## 2. Props and State
 
-4. Code Style and Formatting
-   - Does the code follow the project's style guide?
-   - Is the code consistently formatted?
-   - Are naming conventions clear and consistent?
-   - Every function should have comments explaining its purpose and inputs/outputs.
-   - Code should have no linter errors.
-   - Naming conventions followed for variables, file names, translations.
-   - No harcoded values or magic numbers/strings. Use constant values.
-   - No console.log or debugger statements left in the code.
-   - Group similar values under an enumeration (enum) or object.
+- Are props used consistently, with no unused props passed down?
+- Is state kept as local as possible, using `useState` or `useReducer`?
+- Is anything re-rendering because state lives in the wrong place?
 
-5. Error Handling
-   - Are errors properly caught and handled?
-   - Is there appropriate error boundary implementation?
-   - Are user-facing error messages clear and helpful?
+## 3. Performance
 
-6. Testing
-   - Are there sufficient unit tests for components and functions?
-   - Are critical user flows covered by integration tests?
-   - Is there proper mocking of external dependencies in tests?
+- Are expensive calculations wrapped in `useMemo`, and callbacks passed to children wrapped in `useCallback` where it helps?
+- Is `React.memo` used where it actually prevents re-renders, rather than everywhere?
+- Are long lists virtualised?
 
-7. Accessibility (a11y)
-   - Are semantic HTML elements used appropriately?
-   - Do all interactive elements have proper ARIA attributes?
-   - Is the tab order logical and does keyboard navigation work as expected?
+## 4. Style and Conventions
 
-8. Security
-   - Is user input properly sanitized?
-   - Are there any potential XSS vulnerabilities?
-   - Is sensitive data handled securely?
+- No linter errors, and formatting matches the project.
+- Naming conventions are followed for variables, files and translation keys.
+- Every function has a comment explaining its purpose, inputs and outputs.
+- No hard-coded values or magic numbers and strings. Use named constants.
+- Related values are grouped in an enum or object.
+- No `console.log` or `debugger` statements.
 
-9. Dependencies
-   - Are all dependencies necessary and up-to-date?
-   - Are there any potential conflicts or security issues with dependencies?
+## 5. Error Handling
 
-10. Documentation
-    - Is the code self-documenting where possible?
-    - Are complex logic or algorithms properly commented?
-    - Is there sufficient documentation for the component API?
+- Are errors caught and handled, not just logged?
+- Are error boundaries in place around parts of the UI that can fail?
+- Are error messages shown to users clear and helpful?
 
-11. React Best Practices
-    - Are hooks rules followed (only called at the top level of functional components)?
-    - Is the key prop used correctly in lists?
-    - Are side effects properly managed with useEffect?
+## 6. Testing
 
-12. Code Duplication
-    - Is there any unnecessary code duplication?
-    - Can any repeated logic be abstracted into custom hooks or utility functions?
+- Do components and functions have unit tests?
+- Are the critical user flows covered by integration tests?
+- Are external dependencies mocked properly?
 
-13. Responsiveness
-    - Does the UI adapt well to different screen sizes?
-    - Are media queries or responsive design techniques used effectively?
+## 7. Accessibility
 
-14. Internationalization (i18n)
-    - Are all user-facing strings properly internationalized?
+- Is semantic HTML used, such as `button` for buttons rather than a clickable `div`?
+- Do interactive elements have accessible names and the right ARIA attributes?
+- Does keyboard navigation work, in a sensible tab order?
 
-15. Performance Profiling
-    - Have you run the React DevTools profiler to check for performance issues?
-    - Are there any unnecessary rerenders or slow components?
+## 8. Security
 
-This checklist is by no means exhaustive, but it covers many essential aspects of React frontend development. By following this guide during code reviews, you can ensure that your React applications are maintainable, performant, and user-friendly.
+- Is user input sanitised, and is `dangerouslySetInnerHTML` avoided or justified?
+- Is sensitive data kept out of local storage and logs?
+
+## 9. Dependencies
+
+- Is every new dependency needed, maintained and free of known vulnerabilities?
+
+## 10. Documentation
+
+- Is complex logic commented?
+- Is each shared component's API (its props) documented?
+
+## 11. Hooks and React Rules
+
+- Are hooks only called at the top level of components and custom hooks?
+- Do list items have stable `key` props, not array indexes?
+- Do `useEffect` hooks have correct dependency arrays and clean up after themselves?
+
+## 12. Duplication
+
+- Can repeated logic move into a custom hook or utility function?
+
+## 13. Responsive Layout
+
+- Does the UI work at phone, tablet and desktop widths?
+
+## 14. Internationalisation
+
+- Are all user-facing strings translatable rather than hard-coded?
+
+## 15. Profiling
+
+- For anything performance-sensitive, has it been checked with the React DevTools profiler?

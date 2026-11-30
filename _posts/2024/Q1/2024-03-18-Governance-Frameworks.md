@@ -5,19 +5,21 @@ date:   2024-03-18 22:00:00 +1000
 categories: [data, governance]
 tags: [data, governance, cto, strategy]
 permalink: /blog/governance-frameworks-for-enterprise-it/
+image:
+  path: /assets/images/og/governance-frameworks.png
+  width: 1200
+  height: 630
 ---
 
 
 If you are new to leading tech teams, you may have heard about governance but were unsure what it is or how it applies to IT or building software. Put simply, governance gives your team structure, guidelines, and ways to measure success.
 
-From IT governance to risk management, quality control to cybersecurity, there's a governance framework for nearly every aspect of your organisation. This blog post will provide a comprehensive overview of the most widely used frameworks, empowering you to select the ones that best fit your needs.
-
-I've compiled this list as a start to understand more about the ecosystem of governance frameworks, and to get a better understanding of where they can best apply to businesses at different stages of their journey.
+There's a framework for almost every area: IT governance, risk management, quality, security and compliance. I compiled this list to get my own bearings, and to understand which frameworks suit businesses at different stages. It's a map of what exists, with a line on what each one is for, rather than a guide to implementing any of them.
 
 
 ## Core Governance Frameworks
 
-* **COSO (Committee of Sponsoring organisations):** A comprehensive framework for internal control and enterprise risk management (ERM). COSO helps organisations establish sound oversight, effective risk mitigation, and ethical conduct across operations.
+* **COSO (Committee of Sponsoring organisations):** A framework for internal control and enterprise risk management (ERM). COSO helps organisations establish sound oversight, effective risk mitigation, and ethical conduct across operations.
 
 * **ISO/IEC 38500: Corporate Governance of Information Technology:** Provides principles and a framework for executives and boards to evaluate, direct, and monitor their organisation's use of IT.
 
@@ -76,7 +78,7 @@ I've compiled this list as a start to understand more about the ecosystem of gov
 ## Risk Management Frameworks
 
 * **ISO 31000: Risk Management:** Provides guidelines and principles for managing risk across an organisation.
-* **NIST Risk Management Framework (RMF):** A comprehensive framework designed specifically for the US federal government, but with broader applicability, emphasizing cybersecurity risk management.
+* **NIST Risk Management Framework (RMF):** A framework designed specifically for the US federal government, but with broader applicability, emphasizing cybersecurity risk management.
 
 ## Security Frameworks
 
@@ -95,8 +97,8 @@ I've compiled this list as a start to understand more about the ecosystem of gov
 * **NIST Framework for Improving Critical Infrastructure Cybersecurity:**  Specific for US critical infrastructure sectors, promoting a risk-based approach to cybersecurity.
 
 
-## Conclusion
+## Where to Start
 
-Governance frameworks are essential for organisations to manage risk, ensure compliance, and align IT with business objectives. They provide a structured approach to managing and improving processes, services, and security. By understanding the various frameworks available, you can select the ones that best fit your organisation's needs and goals.
+No organisation needs all of these. A small software company will usually get most value from a light IT governance model, a security framework such as ISO/IEC 27001 or the NIST Cybersecurity Framework, and whatever compliance its customers or industry require. The rest become relevant as the organisation grows, takes on regulated work or sells to larger customers.
 
-In coming posts I hope to dive deeper into some of these frameworks, and provide more practical advice on how to implement them in your organisation.
+In coming posts I hope to look more closely at some of these frameworks, with practical advice on how to implement them.

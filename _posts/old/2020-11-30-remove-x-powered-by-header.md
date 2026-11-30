@@ -5,6 +5,10 @@ date: 2020-11-30 15:34:00 +1000
 categories: [dotnet, swagger, development]
 tags: [asp.net, development, server, sys admin]
 permalink: /blog/nswag-swashbuckle-enum-from-swagger/
+image:
+  path: /assets/images/og/remove-x-powered-by-header.png
+  width: 1200
+  height: 630
 ---
 
 Any asp dotnet developer who has had to pass security or OWASP top 10 audits knows that probably the most annoying thing about dotnet is that IIS, and now Azure app service, is the custom headers which give away what server and the .net version you are running on.

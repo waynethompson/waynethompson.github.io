@@ -5,6 +5,10 @@ date:   2019-03-21 10:06:00 +1000
 categories: [dotnet, development]
 tags: [powershell, windows, development]
 permalink: /blog/debugging-a-couple-of-aspnetcore-websites-on-windows-10-and-your-machine-gets-slow/
+image:
+  path: /assets/images/og/machine-slow-debugging-dotnetcore.png
+  width: 1200
+  height: 630
 ---
 
 

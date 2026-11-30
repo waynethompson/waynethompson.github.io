@@ -1,21 +1,23 @@
 ---
 layout: post
-title:  "🧠 Lazy Loading HTTP Requests in Angular with RxJS and BehaviorSubject"
+title:  "Lazy Loading and Caching HTTP Requests in Angular with BehaviorSubject"
 date:   2025-07-03 12:00:00 +1000
 categories: [angular, frontend]
 tags: [lazy loading, http, angular, performance]
 permalink: /blog/2025/Lazy-Loading-HTTP-Requests-in-Angular/
+image:
+  path: /assets/images/og/lazy-loading-http-requests-in-angular.png
+  width: 1200
+  height: 630
 ---
 
-When building modern Angular apps, it’s common to have services that fetch data from HTTP endpoints. But you don’t always want those calls to fire immediately, instead, you might want **lazy loading**: only fetch the data when it’s actually needed.
+Angular services often fetch data that doesn't change much, such as settings or lookup tables. You don't want to call the API when the app starts if nobody needs the data yet, and you don't want to call it again every time another component asks for it.
 
-In this post, we’ll walk through how to **lazily fetch and cache data in Angular using RxJS**, and how to **extend the pattern across multiple endpoints** using a generic helper method.
+This post shows a small pattern for fetching data only when it's first needed, caching it, and reusing the same helper across several endpoints.
 
 <!--more-->
 
----
-
-## 🚀 The Problem
+## The Problem
 
 You want to:
 
@@ -24,25 +26,23 @@ You want to:
 * Share the same data across multiple subscribers.
 * Support more than one endpoint without duplicating logic.
 
----
+## The Approach
 
-## ✅ Solution: `BehaviorSubject` + RxJS + Generic Lazy Loader
-
-We’ll use:
+The pattern uses:
 
 * `BehaviorSubject<T | null>` to hold the cached data.
 * `switchMap()` and `tap()` to lazily fetch from HTTP.
-* A **generic helper method** to apply this pattern to multiple endpoints.
+* A generic helper method, so each endpoint needs only one line.
 
----
+## The Service
 
-## 🔧 The Service (with Two Endpoints)
+This service exposes two endpoints, both going through the same helper:
 
 ```ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { switchMap, tap } from 'rxjs/operators';
+import { finalize, shareReplay, switchMap, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -51,6 +51,9 @@ export class MyDataService {
 
   private dataSubject = new BehaviorSubject<any | null>(null);
   private data2Subject = new BehaviorSubject<any | null>(null);
+
+  // Requests currently in flight, keyed by URL
+  private loading = new Map<string, Observable<unknown>>();
 
   constructor(private http: HttpClient) {}
 
@@ -70,20 +73,29 @@ export class MyDataService {
       switchMap((cached) => {
         if (cached !== null) {
           return of(cached); // Return cached value
-        } else {
-          return this.http.get<T>(url).pipe(
-            tap(response => subject.next(response)) // Cache the response
-          );
         }
+
+        // Reuse a request that's already in flight, so subscribers that arrive
+        // before the first response share one HTTP call
+        let request = this.loading.get(url) as Observable<T> | undefined;
+        if (!request) {
+          request = this.http.get<T>(url).pipe(
+            tap(response => subject.next(response)), // Cache the response
+            finalize(() => this.loading.delete(url)),
+            shareReplay(1)
+          );
+          this.loading.set(url, request);
+        }
+        return request;
       })
     );
   }
 }
 ```
 
----
+The `loading` map is what makes the sharing work. Without it, two components that subscribe before the first response arrives both see an empty cache, and each sends its own request. `shareReplay(1)` lets every early subscriber share the one request, and `finalize` removes it from the map once it completes or fails, so a failed request can be retried.
 
-## 🧪 In a Component
+## Using It in a Component
 
 ```ts
 @Component({
@@ -110,22 +122,19 @@ export class AnotherComponent {
 }
 ```
 
----
-
-## 🧠 Why This Pattern Works
+## Why It Works
 
 | Feature      | How it Works                                                |
 | ------------ | ----------------------------------------------------------- |
 | **Lazy**     | No HTTP call until `getData()` is first subscribed          |
 | **Cached**   | `BehaviorSubject` holds the result for reuse                |
+| **Shared**   | Early subscribers share the in-flight request, so there's one call |
 | **Reactive** | Multiple components can subscribe and receive the same data |
 | **Reusable** | `lazyLoad()` can be used for any number of endpoints        |
 
----
+## Refreshing the Data
 
-## 🔁 Bonus: Add a Refresh Method
-
-If you want to force a re-fetch:
+To force a fresh fetch:
 
 ```ts
 refreshData(): void {
@@ -141,21 +150,16 @@ private refresh<T>(subject: BehaviorSubject<T | null>, url: string): void {
 }
 ```
 
----
+## When to Use It
 
-## 🧩 When to Use This Pattern
-
-✅ Works great for:
+It suits:
 
 * Caching static or rarely changing data
 * Settings, metadata, or lookup tables
 * Reusing data across multiple components
 
-⚠️ Avoid for:
+Avoid it for:
 
 * Real-time or frequently updated data
 * Parameterized calls where each param has different data
 * Streaming APIs (use `Subject` or `WebSocket` instead)
-
----
-

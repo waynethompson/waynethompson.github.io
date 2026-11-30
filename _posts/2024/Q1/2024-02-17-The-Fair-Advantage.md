@@ -5,6 +5,10 @@ date:   2024-03-17 17:55:00 +1000
 categories: [data, governance]
 tags: [data, governance, cto, strategy]
 permalink: /blog/data-driven-decisions-for-risk-management/
+image:
+  path: /assets/images/og/the-fair-advantage.png
+  width: 1200
+  height: 630
 ---
 
 
@@ -18,7 +22,7 @@ Imagine a data breach exposing millions of customer records. Traditional risk as
 A challenge of operational risk and information security professionals is the limitations of terminology in the domain of risk related communication (Freund and Jones 2014, ch 3). The intuitive terminology in FAIR simplifies the process of decomposing a risk into an ontological tree diagram of its components. In the process it elicits measurable factors like threat event frequency, vulnerability likelihood, and loss magnitude, which are used to apply probabilistic and loss metrics to a measurement algorithm, resulting in a quantifiable value (Yun, Cho et al. 2015). 
 
 
-FAIR delivers a clear picture of potential financial losses over time. It can calculate not just a single value, but also minimum, most likely, and maximum loss scenarios (Dreyling, Jackson et al. 2021). Additionally, the framework can be further enhanced using advanced data science techniques like Bayesian Networks (Wang, Neil et al. 2020) and Monte Carlo simulations (Hsu, Pan et al. 2023) resulting in accurate predictions. 
+FAIR delivers a clear picture of potential financial losses over time. It can calculate a single value as well as minimum, most likely and maximum loss scenarios (Dreyling, Jackson et al. 2021). Additionally, the framework can be further enhanced using advanced data science techniques like Bayesian Networks (Wang, Neil et al. 2020) and Monte Carlo simulations (Hsu, Pan et al. 2023) resulting in accurate predictions. 
 
  
 **Impact on Risk Management:**  FAIR offers several benefits for risk management:
@@ -28,9 +32,9 @@ FAIR delivers a clear picture of potential financial losses over time. It can ca
 4.	**Risk prioritisation:** By calculating the probable loss associated with each risk scenario, organisations can prioritise risks based on their potential impact. This allows them to focus on their resources on mitigating the most impactful risks first.
 5.	**International Standard:** FAIR creates a standardised model for communicating cybersecurity and operational risk.
 
-Faced with implementing a novel e-service using Amazon Alexa for personal data, the government of Estonia lacked existing risk data (Dreyling, Jackson et al. 2021). They leveraged the FAIR framework to quantify the risk. Consulting cybersecurity experts for breach likelihood, they combined this with global breach data to run simulations. FAIR projected annualized loss exposure ranging from $0 (minimum) to $70,500 (most likely) to $6 million (maximum), providing decision-makers with tangible data to allocate resources for risk mitigation.
+Faced with implementing a novel e-service using Amazon Alexa for personal data, the government of Estonia lacked existing risk data (Dreyling, Jackson et al. 2021). They used the FAIR framework to quantify the risk. Consulting cybersecurity experts for breach likelihood, they combined this with global breach data to run simulations. FAIR projected annualized loss exposure ranging from $0 (minimum) to $70,500 (most likely) to $6 million (maximum), providing decision-makers with tangible data to allocate resources for risk mitigation.
 
-In conclusion, by offering a quantifiable and standardized approach to risk communication, FAIR empowers data-driven decision-making and prioritisation for a more secure IT environment.
+By offering a quantifiable and standardised approach to risk communication, FAIR supports data-driven decision-making and prioritisation for a more secure IT environment.
 
 
 

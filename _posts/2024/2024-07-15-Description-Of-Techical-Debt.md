@@ -1,52 +1,44 @@
 ---
 layout: post
-title:  "Technical Debt: The Hidden Cost of Expediency in Software Development"
+title:  "What Technical Debt Is, and How to Pay It Down"
 date:   2024-07-15 17:55:00 +1000
 categories: [engineering]
 tags: [engineering, code review, technical debt]
 permalink: /blog/Technical-Debt-the-hidden-cost/
+image:
+  path: /assets/images/og/description-of-techical-debt.png
+  width: 1200
+  height: 630
 ---
 
-In the world of software development, there's a concept that often lurks beneath the surface, silently accumulating like interest on a loan: technical debt. Just like financial debt, technical debt can be a useful tool when used wisely, but it can also cripple a project if left unchecked.
+Technical debt is the extra work you create later by choosing a quicker or easier solution now. Like financial debt, it isn't always a mistake. Borrowing can be the right call, as long as you know you're doing it and plan to pay it back.
 
-**What is Technical Debt?**
+## Where It Comes From
 
-Technical debt is a metaphor that describes the implied cost of future rework caused by choosing an easier or faster solution now instead of a more robust, maintainable one. It's the result of prioritizing speed or expediency over long-term code quality.
+- **Deliberate debt.** The team knowingly takes a shortcut to hit a deadline or test an idea quickly. This is often reasonable, provided someone records it and plans when to fix it.
+- **Accidental debt.** It comes from inexperience, misunderstanding the problem, or requirements that changed after the code was written. Code that was fine for the original need becomes awkward for the new one.
+- **Bit rot.** Code that nobody touches still decays. Dependencies go out of date, platforms change, and code that was well written five years ago becomes harder to work with.
 
-**The Many Faces of Technical Debt**
+## The Interest
 
-* **Deliberate Debt:** Sometimes, taking on technical debt is a conscious decision. This can be justifiable when faced with tight deadlines or when quickly validating a concept is paramount. However, it's crucial to have a plan for repayment.
+The cost of debt shows up as interest you pay on every change:
 
-* **Accidental Debt:** This type of debt creeps in due to inexperience, lack of knowledge, or changing requirements. Code that was once adequate may become a burden as the project evolves.
+- **Slower development.** Simple changes take longer because the code is tangled and hard to follow.
+- **More bugs.** Fragile code breaks in places nobody expected.
+- **Lower morale.** Developers get frustrated working in code they don't trust, and the best ones leave.
 
-* **Bit Rot:** Even well-written code can become technical debt over time if it's not maintained. As dependencies change or new technologies emerge, code can gradually degrade in quality.
+## Paying It Down
 
-**The Interest on Technical Debt**
+- **Refactor as you go.** Improve the structure of code you're already changing, without changing its behaviour. Small, regular refactoring is cheaper than a big clean-up later.
+- **Rewrite when it's truly beyond repair.** Sometimes starting again is cheaper, but rewrites take longer than expected and lose hard-won fixes, so this should be the exception.
+- **Prevent it.** Code review, automated tests and clear standards stop a lot of debt from being added in the first place.
 
-Like financial debt, technical debt accrues "interest." This manifests as:
+## Deciding What to Fix
 
-* **Slower Development:**  Changes become harder and more time-consuming as the codebase becomes more complex and intertwined.
-* **Increased Risk of Bugs:**  Technical debt often leads to fragile code that's prone to breaking unexpectedly.
-* **Lower Morale:**  Working with a messy, difficult-to-understand codebase can be frustrating for developers.
+You'll never pay off all of it, and you shouldn't try. Prioritise debt in the code that changes most often or causes the most incidents. Debt in a module nobody touches costs almost nothing, so it can wait.
 
-**Paying Down Technical Debt**
+Keep a visible list of known debt, and reserve some capacity in each sprint or quarter for working through it. That way it's a planned cost rather than a surprise.
 
-Managing technical debt is an ongoing process:
+---
 
-* **Refactoring:**  Restructuring existing code to improve its design without changing its external behavior.
-* **Rewriting:**  Sometimes, the best solution is to start fresh with a cleaner implementation.
-* **Prevention:**  Writing high-quality, well-tested code from the outset is the best way to minimize future debt.
-
-**Balancing Act**
-
-There's no one-size-fits-all approach to technical debt. Striking the right balance between rapid development and maintainability is key.  
-
-It's also crucial to recognize the different types of technical debt and prioritize accordingly. Some debt may be more urgent to address than others, depending on its impact on the project.
-
-**Conclusion**
-
-Technical debt is an inevitable part of software development, but it doesn't have to be a death sentence for your project. By understanding its causes, consequences, and management strategies, you can make informed decisions that lead to a healthier, more sustainable codebase.
-
------------
-
-Next: [Technical Debt in Action: Real-World Examples and Their Consequences](/blog/Technical-Debt-Real-World-Examples/)
+Next: [Seven Common Forms of Technical Debt](/blog/Technical-Debt-Real-World-Examples/)

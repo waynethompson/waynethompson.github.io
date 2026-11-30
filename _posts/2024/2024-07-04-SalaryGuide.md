@@ -5,6 +5,10 @@ date:   2024-07-04 12:00:00 +1000
 categories: [cto, strategy]
 tags: [salary, management]
 permalink: /blog/2024-Tech-Salary-Guides/
+image:
+  path: /assets/images/og/salaryguide.png
+  width: 1200
+  height: 630
 ---
 Here is a list of Australia Tech Salary Guides for 2024.
 

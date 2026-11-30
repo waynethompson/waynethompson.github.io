@@ -1,58 +1,62 @@
 ---
 layout: post
-title:  "Technical Debt in Action: Real-World Examples and Their Consequences"
+title:  "Seven Common Forms of Technical Debt"
 date:   2024-07-16 12:00:00 +1000
 categories: [engineering]
 tags: [engineering, code review, technical debt]
 permalink: /blog/Technical-Debt-Real-World-Examples/
+image:
+  path: /assets/images/og/technical-debt-real-world-examples.png
+  width: 1200
+  height: 630
 ---
 
-In theory, technical debt might sound like an abstract concept. However, its impact is tangible and can be observed in a variety of real-world scenarios. Let's delve into some concrete examples that illustrate how technical debt manifests and the consequences it can have on software projects.
+[Technical debt](/blog/Technical-Debt-the-hidden-cost/) is easy to describe in the abstract. It's more useful to recognise it in a codebase. These are some of the most common forms, with what causes them and what they cost.
 
-**1. The Legacy Code Monster:**
+## 1. The Legacy System
 
-* **Scenario:** A company has been using the same software system for years. It's grown organically, with patches and quick fixes added over time. New features are difficult to implement, and bugs are rampant.
+A system that has been in use for years, growing through patches and quick fixes. Nobody fully understands it any more.
 
-* **Impact:** Development slows to a crawl, as developers struggle to understand and modify the convoluted code. Innovation is stifled, and the system becomes a liability rather than an asset.
+**What it costs:** every new feature takes longer than it should, and bugs keep coming back. Eventually the business starts working around the system instead of improving it.
 
-**2. The Spaghetti Code Nightmare:**
+## 2. Tangled Code
 
-* **Scenario:**  A project was rushed to meet a deadline, leading to a tangled mess of poorly organized code with high coupling and low cohesion. 
+Code written under deadline pressure, where everything depends on everything else and modules don't have a clear job.
 
-* **Impact:**  Making changes is like pulling on a single strand of spaghetti – you never know what else you might break.  Debugging becomes a nightmare, and the risk of introducing new bugs is high.
+**What it costs:** changing one thing breaks something unrelated. Debugging takes longer, and developers become nervous about touching it.
 
-**3. The Outdated Library Time Bomb:**
+## 3. Unmaintained Dependencies
 
-* **Scenario:**  A project relies on an old library or framework that's no longer maintained.  
+The project relies on a library or framework that's no longer maintained, or is several major versions behind.
 
-* **Impact:** Security vulnerabilities may go unpatched, and compatibility issues can arise with newer technologies. The project becomes increasingly vulnerable and difficult to upgrade.
+**What it costs:** security fixes stop arriving, and upgrading other parts of the stack becomes harder because of compatibility problems. The longer it waits, the bigger the eventual upgrade.
 
-**4. The Missing Documentation Black Hole:**
+## 4. Missing Documentation
 
-* **Scenario:** A project lacks proper documentation, making it hard for new developers to get up to speed or understand the code's purpose.
+How the system works, and why it was built that way, lives only in a few people's heads.
 
-* **Impact:**  Onboarding new team members becomes a lengthy process, and knowledge about the system is siloed in the minds of a few individuals, creating a risk if they leave.
+**What it costs:** new developers take weeks to become productive, and the team is at risk if those few people leave.
 
-**5. The Test Suite Desert:**
+## 5. Missing or Outdated Tests
 
-* **Scenario:**  A project has insufficient or outdated tests, leaving changes vulnerable to introducing bugs.
+There are too few tests, or the tests that exist no longer reflect how the code is meant to behave.
 
-* **Impact:** Developers become hesitant to make changes, fearing they might break something.  The codebase stagnates, and innovation suffers.
+**What it costs:** nobody can change the code with confidence, so people avoid changing it. Improvements stop and bugs reach production.
 
-**6. The Hardcoded Value Quicksand:**
+## 6. Hard-coded Values
 
-* **Scenario:**  Configuration settings are hardcoded directly into the code, making them difficult to change.
+Configuration such as URLs, limits and feature switches is written directly into the code.
 
-* **Impact:**  The system becomes rigid and inflexible. Adapting to new environments or requirements requires modifying the code itself, increasing the risk of errors.
+**What it costs:** a simple change to an environment or setting needs a code change and a release, with all the risk that brings.
 
-**7. The Copy-Paste Swamp:**
+## 7. Copy-and-Paste Code
 
-* **Scenario:** Similar blocks of code are duplicated throughout the codebase to save time in the short term.
+The same logic is duplicated in several places because copying it was quicker than sharing it.
 
-* **Impact:**  Fixing a bug in one place requires fixing it in multiple other places, leading to inconsistencies and wasted effort.
+**What it costs:** a bug has to be fixed everywhere it was copied. Some copies get missed, and the behaviour slowly drifts apart.
 
-**Conclusion: Addressing the Debt**
+## Spotting It Early
 
-These examples are just a glimpse into the diverse ways technical debt can manifest.  The consequences can range from minor inconveniences to project-threatening crises.  The key is to recognize the signs of technical debt early and prioritize its mitigation to prevent it from spiraling out of control.
+Most of these start small. A single copied function or one hard-coded URL does little harm. The cost comes from letting them build up unnoticed. Code review is the cheapest place to catch them, and a short list of known debt, reviewed every few weeks, keeps the rest visible.
 
-Remember, technical debt is not always bad. There are times when it's a strategic trade-off to achieve specific goals. However, it's crucial to be aware of the debt you're taking on and have a plan to manage it effectively.  
+Some debt is a sensible trade-off. The goal isn't to have none, but to know what you've taken on and decide when to pay it back.

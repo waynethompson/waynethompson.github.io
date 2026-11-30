@@ -1,65 +1,70 @@
 ---
 layout: post
-title:  "The Art of the Code Review: A Checklist for Effective Collaboration"
+title:  "What to Look For in a Code Review"
 date:   2024-07-14 17:55:00 +1000
 categories: [engineering]
 tags: [engineering, code review, collaboration]
 permalink: /blog/The-Art-of-the-Code-Review/
+image:
+  path: /assets/images/og/code-reviews.png
+  width: 1200
+  height: 630
 ---
 
-Code reviews are a cornerstone of quality software development.  They aren't just about catching bugs – they're about knowledge sharing, maintaining consistency, and elevating the entire team's skill.  
+Code reviews catch bugs, but that's not their only job. They spread knowledge of the codebase across the team, keep the style consistent, and are one of the main ways developers learn from each other.
 
-Here's a comprehensive guide to help you make the most of your code reviews:
+This is a general checklist. There are also stack-specific versions for [React](/blog/React-Code-Review-Checklist/) and [Angular](/blog/Angular-Frontend-Code-Review-Checklist/).
 
-## Understanding the "Why"
+## Start With the Purpose
 
-Before diving into the nitty-gritty, always start by understanding the purpose of the code change:
+Before reading the code, understand what the change is for:
 
-* **Clarity:** Is the change's intent clear from the pull request title and description?
-* **Necessity:** Does the change address a real need or problem? Is it the simplest, most efficient solution?
+- Is the intent clear from the pull request title and description?
+- Does it solve a real problem, and is this the simplest way to solve it?
 
-## The Code Review Checklist
+If you can't answer those, ask the author before reviewing anything else.
 
-1. **Correctness:**
-   * **Functionality:** Does the code actually do what it's supposed to do? Are there edge cases or error scenarios that haven't been considered?
-   * **Logic:** Is the code's logic sound and easy to follow? Are there potential bottlenecks or inefficiencies?
-   * **Testing:** Is the change accompanied by appropriate unit tests or other forms of verification? Do those tests cover the relevant scenarios?
+## The Checklist
 
-2. **Readability & Maintainability:**
-   * **Style:** Does the code adhere to your team's coding style guidelines? Is it consistent with the existing codebase?
-   * **Naming:** Are variables, functions, and classes named in a way that makes their purpose clear?
-   * **Comments:** Are comments used judiciously to explain complex logic or non-obvious decisions?
+### Correctness
 
-3. **Design:**
-   * **Modularity:** Is the code well-structured into manageable modules? Are there opportunities to refactor for better organisation?
-   * **Coupling:** Is the code loosely coupled, meaning that changes in one part are unlikely to cause unexpected issues elsewhere?
-   * **Cohesion:** Are related pieces of code grouped together? Does each module have a single, clear responsibility?
+- Does the code do what it's meant to? What about edge cases and error paths?
+- Is the logic easy to follow?
+- Are there tests, and do they cover the cases that matter?
 
-4. **Performance:**
-   * **Efficiency:** Does the code use resources (memory, CPU time) efficiently? Are there obvious performance optimizations that could be made?
-   * **Scalability:** If the code is part of a larger system, how well will it perform under increasing load?
+### Readability
 
-5. **Security:**
-   * **Vulnerabilities:** Are there any potential security risks, such as SQL injection, cross-site scripting (XSS), or improper input validation?
-   * **Data Handling:** Is sensitive data (passwords, personally identifiable information) handled with care and appropriately protected?
+- Does it follow the team's style and match the surrounding code?
+- Do names make the purpose of variables, functions and classes clear?
+- Are comments explaining *why* where the code can't, rather than repeating *what* it does?
 
-**Beyond the Checklist: The Human Element**
+### Design
 
-* **Constructive Feedback:** Phrase your feedback in a way that is helpful, not hurtful. Focus on the code, not the person who wrote it.
-* **Open-Ended Questions:**  Instead of dictating changes, ask questions to encourage discussion and understanding.
-* **Collaboration:** Treat code reviews as a learning opportunity for both the reviewer and the author.
+- Is the code split into pieces with one clear job each?
+- Could a change here cause unexpected problems somewhere else?
+- Is related code kept together?
 
-## Beyond the Checklist: The Human Element
+### Performance
 
-- **Constructive Feedback:** Phrase your feedback in a way that is helpful, not hurtful. Focus on the code, not the person who wrote it.
-- **Open-Ended Questions:** Instead of dictating changes, ask questions to encourage discussion and understanding.
-- **Collaboration:** Treat code reviews as a learning opportunity for both the reviewer and the author.
-Tools of the Trade
+- Is there anything obviously wasteful, such as repeated database calls in a loop?
+- Will it still work under realistic load?
 
-## Conclusion: The Bigger Picture
+### Security
 
-Effective code reviews are more than a simple checklist. They're a way to build a culture of quality, knowledge sharing, and continuous improvement. By mastering these techniques and understanding concepts like technical debt – the hidden costs of rushed or imperfect code – you'll ensure that each review contributes to a stronger, more sustainable codebase.
+- Is user input validated, and are queries safe from SQL injection and cross-site scripting?
+- Are passwords and personal data handled and stored properly?
 
------------
+## How You Give Feedback
 
-Next: [Technical Debt: The Hidden Cost of Expediency in Software Development](/blog/Technical-Debt-the-hidden-cost/)
+The checklist covers the code. How you write the review matters just as much:
+
+- **Comment on the code, not the person.** "This query runs once per item" lands better than "you've made this slow".
+- **Ask questions.** "What happens if this list is empty?" starts a discussion and often teaches more than a direct instruction.
+- **Separate must-fix from nice-to-have.** Mark small preferences as optional so the author knows what's blocking the merge.
+- **Treat it as two-way learning.** Reviewers learn from the code they read, not just authors from the feedback.
+
+A good review leaves the code better and the author more confident, and over time it's how a team builds a shared sense of quality. Rushed or skipped reviews are one of the main ways [technical debt](/blog/Technical-Debt-the-hidden-cost/) gets in.
+
+---
+
+Next: [What Technical Debt Is, and How to Pay It Down](/blog/Technical-Debt-the-hidden-cost/)

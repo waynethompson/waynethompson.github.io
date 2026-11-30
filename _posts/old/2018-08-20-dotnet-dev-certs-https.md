@@ -5,6 +5,10 @@ date:   2018-08-20 19:00:00 +1000
 categories: [dotnet, development]
 tags: [dotnet, ssl, development]
 permalink: /blog/dotnet-dev-certs-https/
+image:
+  path: /assets/images/og/dotnet-dev-certs-https.png
+  width: 1200
+  height: 630
 ---
 
 

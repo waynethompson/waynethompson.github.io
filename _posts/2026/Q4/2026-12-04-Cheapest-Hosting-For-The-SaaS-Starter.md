@@ -5,6 +5,10 @@ date:   2026-12-04 12:00:00 +1000
 categories: [dotnet, devops]
 tags: [dotnet, hosting, cloudflare, docker, postgresql, hetzner, hostinger, railway, fly-io, azure, aws, google-cloud, oracle-cloud, cloudflare-r2, saas, libresharp]
 permalink: /blog/2026/Cheapest-Hosting-For-The-SaaS-Starter/
+image:
+  path: /assets/images/og/cheapest-hosting-for-the-saas-starter.png
+  width: 1200
+  height: 630
 ---
 
 When I announced the [LibreSharp SaaS Starter](/blog/2026/LibreSharp-SaaS-Starter/), I left one question open: which cheap host should the deployment guide target first? A VPS with Docker Compose, or a platform like Fly.io, Railway or one of the big clouds? I've now looked into it properly. I priced the frontend, backend, database and file storage across the realistic options, and assumed Cloudflare sits in front as the firewall whichever host you choose.
