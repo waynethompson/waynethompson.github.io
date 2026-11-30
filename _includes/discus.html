@@ -1,8 +1,8 @@
-<div id="disqus_thread"></div>
+<div id="disqus_thread" class="post-comments"></div>
 <script>
   var disqus_config = function () {
     this.page.url = '{{ page.url | absolute_url }}';
-    this.page.identifier = '{{ page.url | absolute_url }}';
+    this.page.identifier = '{{ page.permalink }}';
   };
 
   (function() {

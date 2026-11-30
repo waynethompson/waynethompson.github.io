@@ -2,7 +2,7 @@
 layout: post
 title:  "The FAIR Advantage: Data-Driven Decisions for Risk Management."
 date:   2024-03-17 17:55:00 +1000
-categories: [data, Governance]
+categories: [data, governance]
 tags: [data, governance, cto, strategy]
 permalink: /blog/data-driven-decisions-for-risk-management/
 ---

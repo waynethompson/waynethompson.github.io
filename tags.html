@@ -5,21 +5,17 @@ title: Tags
 ---
 
 <div id="tags" class="archive-grid">
-    {% assign tags = site.tags | sort %}
-    {% for tag in tags %}
-      <section class="archive-group archive-card">
-        {% capture tag_name %}{{ tag | first }}{% endcapture %}
-        <div id="#{{ tag_name | slugize }}"></div>
-    
-        <h3 class="category-head">{{ tag_name }}</h3>
-        <a name="{{ tag_name | slugize }}"></a>
-        {% for post in site.tags[tag_name] %}
-        <article class="archive-item">
-          <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-          <h4><a href="{{ site.baseurl }}{{ post.url }}">{{post.title}}</a></h4>
-        </article>
-        {% endfor %}
-      </section>
+  {% assign tags = site.tags | sort %}
+  {% for tag in tags %}
+  {% capture tag_name %}{{ tag | first }}{% endcapture %}
+  <section class="archive-group" id="{{ tag_name | slugify }}">
+    <h2 class="category-head"><a href="/tage_index/{{ tag_name | slugify }}/">#{{ tag_name | replace: '-', ' ' }}</a></h2>
+    {% for post in site.tags[tag_name] %}
+    <article class="archive-item">
+      <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
+    </article>
     {% endfor %}
+  </section>
+  {% endfor %}
 </div>
-    
