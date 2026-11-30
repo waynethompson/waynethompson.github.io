@@ -697,6 +697,7 @@ a:focus {
 }
 
 .related-posts a {
+    color: var(--site-brand-strong);
     font-weight: 600;
     text-decoration: none;
 }
