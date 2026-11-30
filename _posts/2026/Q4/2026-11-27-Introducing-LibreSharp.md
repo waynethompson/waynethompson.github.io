@@ -45,7 +45,11 @@ LibreSharp never criticises a maintainer for changing their licence, and it alwa
 
 It also points to healthy, existing alternatives before forks. Where the community has already forked something, such as AwesomeAssertions from FluentAssertions or Reqnroll from SpecFlow, it sends people there rather than encouraging yet another fork.
 
-The home page puts it better than I can here: *"We are not against maintainers getting paid. If a paid licence is right for your team, buy it. This list exists so everyone, including students, small teams and non-profits, knows their options."*
+The home page puts it better than I can here:
+
+> We are not against maintainers getting paid. If a paid licence is right for your team, buy it. This list exists so everyone, including students, small teams and non-profits, knows their options.
+>
+> <cite>LibreSharp home page</cite>
 
 ## Open Source Needs Support
 
