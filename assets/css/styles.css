@@ -264,6 +264,23 @@ a:focus {
     border-radius: 10px;
 }
 
+/* Wide tables scroll inside the card instead of pushing the page sideways. */
+.post .card-body .table-wrap {
+    overflow-x: auto;
+    margin: 0.5rem 0 1.5rem;
+    border-radius: 6px;
+    background:
+        linear-gradient(to right, var(--site-paper) 30%, transparent) left / 2rem 100% no-repeat local,
+        linear-gradient(to left, var(--site-paper) 30%, transparent) right / 2rem 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(53, 43, 35, 0.16), transparent) left / 0.75rem 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(53, 43, 35, 0.16), transparent) right / 0.75rem 100% no-repeat scroll;
+}
+
+.post .card-body .table-wrap > table {
+    margin: 0;
+    min-width: 34rem;
+}
+
 .post .card-body table {
     width: 100%;
     margin: 0.5rem 0 1.5rem;

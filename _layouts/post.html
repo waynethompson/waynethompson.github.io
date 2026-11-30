@@ -29,7 +29,7 @@ layout: default
             </span>
         </div>
 
-        {{ content }}
+        {{ content | replace: '<table>', '<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>' | replace: '</table>', '</table></div>' }}
 
         {% if page.tags %}
         {% include post-tags.html %}
