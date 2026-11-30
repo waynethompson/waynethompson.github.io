@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Jekyll 4.3.3 static site (Wayne Thompson's blog, "Code, Cloud, & CTO Insights"), deployed via GitHub Pages (see `CNAME`). Styling is Bootstrap 5 (loaded via CDN in `_layouts/default.html`) on top of the `minima` gem theme.
+A Jekyll 4.4 static site (Wayne Thompson's blog, "Code, Cloud, & CTO Insights"), deployed via GitHub Pages (see `CNAME`). Styling is Bootstrap 5 (loaded via CDN in `_layouts/default.html`) on top of the `minima` gem theme.
 
 ## Commands
 
@@ -25,7 +25,7 @@ There is no test suite, linter, or build step beyond Jekyll's own site generatio
 - `page.html` — plain content page (used by `about.markdown`, `categories.html`, `tags.html`).
 - `tag_index.html` — auto-generated tag archive page (see plugin below); lists all posts for one tag.
 
-**Custom tag pages plugin** (`_plugins/jekyll-tag-pages.rb`): a Jekyll `Generator` that creates one page per tag at build time, using the `tag_index` layout. Output directory is controlled by `_config.yml`'s `tag_dir` setting, which is currently `tage_index` (not a typo to "fix" — `_includes/sidebar.html` and `_includes/post-tags.html` both hardcode links to `/tage_index/<slug>/`, so changing `tag_dir` requires updating those includes too).
+**Custom tag pages plugin** (`_plugins/jekyll-tag-pages.rb`): a Jekyll `Generator` that creates one page per tag at build time, using the `tag_index` layout. Output directory is controlled by `_config.yml`'s `tag_dir` setting, which is currently `tage_index` (not a typo to "fix"). GitHub Pages builds this site in legacy mode with its own gem set, so custom plugins do not run there and `/tage_index/` pages only exist in local builds. For that reason tag links in `_includes/sidebar.html`, `_includes/post-tags.html` and `tags.html` point at anchors on the aggregate page (`/tags/#<slug>`) instead.
 
 **Categories vs. tags**: both are standard Jekyll front-matter taxonomies (`site.categories`, `site.tags`), but they're surfaced differently:
 - Categories only get a single aggregate page: `categories.html` (permalink `/categories/`), grouping all posts by category inline.

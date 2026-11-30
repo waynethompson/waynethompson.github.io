@@ -4,7 +4,7 @@
     {%- for tag in page.tags -%}
       <li>
         {% assign slugified_tag = tag | slugify %}
-        <a class="post-tag" href="/tage_index/{{ slugified_tag }}/">{{ tag }}</a>
+        <a class="post-tag" href="/tags/#{{ slugified_tag }}">{{ tag }}</a>
       </li>
     {%- endfor -%}
   </ul>

@@ -21,7 +21,8 @@
 title: Code, Cloud, & CTO Insights
 email: wayne@waynethompson.com.au
 description: >- # this means to ignore newlines until "baseurl:"
-  This is a test for a blog
+  Practical notes on .NET, TypeScript, cloud hosting, AI-assisted development
+  and engineering leadership from Wayne Thompson, a developer since the late 80s.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://www.waynethompson.com.au" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: waynebthompson
@@ -37,6 +38,23 @@ tag_dir: tage_index
 
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# jekyll-seo-tag: meta description, canonical, Open Graph, Twitter cards, JSON-LD
+lang: en_AU
+tagline: .NET, cloud and engineering leadership
+author:
+  name: Wayne Thompson
+  twitter: waynebthompson
+twitter:
+  username: waynebthompson
+  card: summary
+social:
+  name: Wayne Thompson
+  links:
+    - https://twitter.com/waynebthompson
+    - https://github.com/waynethompson
 
 # Exclude from processing.
 # The following items will not be processed, by default.

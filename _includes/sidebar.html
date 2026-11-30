@@ -14,7 +14,7 @@
     {% assign tags = site.tags | sort %}
     {% for tag in tags limit: 18 %}
     <span class="site-tag site-tag-hash">
-        <a href="/tage_index/{{ tag | first | slugify }}/">
+        <a href="/tags/#{{ tag | first | slugify }}">
                 {{ tag[0] | replace:'-', ' ' }} <span class="site-tag-count">{{ tag | last | size }}</span>
         </a>
     </span>

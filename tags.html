@@ -9,7 +9,7 @@ title: Tags
   {% for tag in tags %}
   {% capture tag_name %}{{ tag | first }}{% endcapture %}
   <section class="archive-group" id="{{ tag_name | slugify }}">
-    <h2 class="category-head"><a href="/tage_index/{{ tag_name | slugify }}/">#{{ tag_name | replace: '-', ' ' }}</a></h2>
+    <h2 class="category-head"><a href="#{{ tag_name | slugify }}">#{{ tag_name | replace: '-', ' ' }}</a></h2>
     {% for post in site.tags[tag_name] %}
     <article class="archive-item">
       <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
