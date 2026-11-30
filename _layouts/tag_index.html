@@ -14,7 +14,7 @@ layout: default
         <section class="archive-group">
             {% for post in site.tags[page.tag] %}
             <article class="archive-item">
-                <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+                <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b %Y" }}</time>
                 <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
             </article>
             {% endfor %}

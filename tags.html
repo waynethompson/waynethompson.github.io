@@ -12,7 +12,7 @@ title: Tags
     <h2 class="category-head"><a href="#{{ tag_name | slugify }}">#{{ tag_name | replace: '-', ' ' }}</a></h2>
     {% for post in site.tags[tag_name] %}
     <article class="archive-item">
-      <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b %Y" }}</time>
       <h3><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h3>
     </article>
     {% endfor %}

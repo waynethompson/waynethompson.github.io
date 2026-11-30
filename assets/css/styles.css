@@ -7,6 +7,7 @@
     --site-muted: #6d6560;
     --site-brand: #c4474b;
     --site-brand-strong: #9f2f36;
+    --site-nav: #9f2f36;
     --site-shadow: 0 12px 28px rgba(53, 43, 35, 0.08);
     --site-display: "Archivo", "Franklin Gothic Medium", sans-serif;
     --site-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
@@ -72,12 +73,17 @@ a:focus {
     color: inherit;
 }
 
+.navbar,
+.navbar.bg-primary {
+    background-color: var(--site-nav) !important;
+}
+
 .navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
     border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 10px 24px rgba(83, 31, 31, 0.14);
+    box-shadow: 0 8px 22px rgba(83, 31, 31, 0.16);
 }
 
 .navbar .navbar-brand {
@@ -86,8 +92,9 @@ a:focus {
 
 .navbar .nav-link {
     color: #fff;
+    font-family: var(--site-display);
     font-weight: 600;
-    opacity: 0.92;
+    letter-spacing: -0.005em;
 }
 
 .navbar .navbar-toggler {
@@ -101,13 +108,15 @@ a:focus {
 
 .navbar .nav-link:hover,
 .navbar .nav-link:focus {
-    opacity: 1;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
 }
 
 .navbar .nav-link.active {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.16);
     border-radius: 999px;
-    opacity: 1;
 }
 
 .site-main {
@@ -450,7 +459,7 @@ a:focus {
 .site-tag-count {
     font-family: var(--site-mono);
     font-size: 0.82em;
-    opacity: 0.6;
+    color: var(--site-muted);
 }
 
 .site-tag-count::before { content: " ("; }
@@ -904,6 +913,7 @@ a:focus {
         --site-muted: #b4b8c2;
         --site-brand: #f08b75;
         --site-brand-strong: #ffb49d;
+        --site-nav: #7c262c;
         --site-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
     }
 
@@ -1025,4 +1035,4 @@ a:focus {
 div.highlight { padding: 10px; background-color: #202020; }
 .highlight .lineno { border: none; border-radius: 0; border-right: solid 1px; color: #aaa; }
 .highlight .code pre { border: none; white-space: pre; overflow-x: auto; word-wrap: normal; }
-.highlight code { color: lightgoldenrodyellow; display: block; white-space: pre; overflow-x: auto; word-wrap: normal; }
+.highlight code { font-family: var(--site-mono); font-size: 0.9rem; color: #e6edf3; display: block; white-space: pre; overflow-x: auto; word-wrap: normal; }
