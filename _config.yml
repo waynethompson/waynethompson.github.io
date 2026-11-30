@@ -49,7 +49,7 @@ author:
   twitter: waynebthompson
 twitter:
   username: waynebthompson
-  card: summary
+  card: summary_large_image
 social:
   name: Wayne Thompson
   links:
@@ -64,6 +64,23 @@ social:
 # Excluded items can be processed by explicitly listing the directories or
 # their entries' file path in the `include:` list.
 #
+# Share image for link previews. Posts get their own via scripts/og-images.py,
+# which adds an `image:` block to each post's front matter.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/images/og/default.png
+        width: 1200
+        height: 630
+
+exclude:
+  - scripts/
+  - CLAUDE.md
+  - README.md
+  - WRITING.md
+
 # exclude:
 #   - .sass-cache/
 #   - .jekyll-cache/
