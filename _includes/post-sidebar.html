@@ -1,0 +1,44 @@
+{%- comment -%}
+  Sidebar for post pages: the post's own topics, a contents list built from its h2s,
+  and a short note about the author. The full category/tag lists live on /categories/ and /tags/.
+{%- endcomment -%}
+<aside id="sidebar" class="post-sidebar" aria-label="About this post">
+    {%- assign article_html = content | split: '</article>' | first -%}
+    {%- assign toc_parts = article_html | split: '<h2 id="' -%}
+    {%- if toc_parts.size > 2 -%}
+    <nav class="sidebar-section sidebar-toc" aria-labelledby="toc-heading">
+        <h2 id="toc-heading" class="sidebar-heading">Contents</h2>
+        <ol class="toc-list">
+            {%- for part in toc_parts offset: 1 -%}
+            {%- assign heading = part | split: '</h2>' | first -%}
+            {%- assign heading_id = heading | split: '"' | first -%}
+            {%- assign heading_text = heading | remove_first: heading_id | remove_first: '">' | strip_html | strip -%}
+            <li><a href="#{{ heading_id }}">{{ heading_text }}</a></li>
+            {%- endfor -%}
+        </ol>
+    </nav>
+    {%- endif -%}
+
+    {%- if page.categories.size > 0 -%}
+    <section class="sidebar-section" aria-labelledby="topics-heading">
+        <h2 id="topics-heading" class="sidebar-heading">In this post</h2>
+        {%- for category in page.categories %}
+        <span class="site-tag site-tag-category">
+            <a href="/categories/#{{ category | slugify }}">{{ category | replace: '-', ' ' }}</a>
+        </span>
+        {%- endfor %}
+    </section>
+    {%- endif -%}
+
+    <section class="sidebar-section sidebar-about" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="sidebar-heading">About</h2>
+        <p>{{ site.description }}</p>
+        <p class="sidebar-link-row">
+            <a class="sidebar-link" href="/about/">More about Wayne</a>
+            <span aria-hidden="true">·</span>
+            <a class="sidebar-link" href="/categories/">All categories</a>
+            <span aria-hidden="true">·</span>
+            <a class="sidebar-link" href="/tags/">All tags</a>
+        </p>
+    </section>
+</aside>
