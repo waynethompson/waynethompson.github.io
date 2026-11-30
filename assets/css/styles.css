@@ -316,8 +316,8 @@ a:focus {
 
 .home .post-link:hover,
 .home .post-link:focus-visible {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
+    color: var(--site-brand-strong);
+    text-decoration: none;
 }
 
 .home .featured-post .post-link {
