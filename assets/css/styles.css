@@ -51,6 +51,27 @@ h2,
     letter-spacing: -0.01em;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.1;
+}
+
+/* Navbar type, previously supplied by the Bootswatch Journal theme. */
+.navbar {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.navbar .navbar-brand {
+    padding-top: 0.5rem;
+    font-size: inherit;
+    text-transform: uppercase;
+}
+
 a {
     color: var(--site-brand);
     text-underline-offset: 0.14em;
