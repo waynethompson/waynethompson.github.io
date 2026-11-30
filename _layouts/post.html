@@ -34,10 +34,6 @@ layout: default
         {% if page.tags %}
         {% include post-tags.html %}
         {% endif %}
-
-        {% if jekyll.environment == "production" and site.disqus and page.comments != false %}
-        {% include discus.html %}
-        {% endif %}
     </div>
 </article>
 
@@ -55,4 +51,13 @@ layout: default
         </ul>
     </div>
 </aside>
+{% endif %}
+
+{% if jekyll.environment == "production" and site.disqus and page.comments != false %}
+<section class="comments card" aria-labelledby="comments-heading">
+    <div class="card-body">
+        <h2 id="comments-heading" class="related-heading">Comments</h2>
+        {% include discus.html %}
+    </div>
+</section>
 {% endif %}

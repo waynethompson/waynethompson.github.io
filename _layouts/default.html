@@ -4,12 +4,13 @@
 {% include head.html %}
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
     {% include nav.html %}
     </header>
     <div class="clearfix"></div>
 
-    <main class="container site-main">
+    <main id="main-content" class="container site-main" tabindex="-1">
         <div class="row g-4">
             <div class="col-12 col-lg-8 content-column">{{ content }}</div>
             <div class="col-12 col-lg-4 sidebar-column">
