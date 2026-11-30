@@ -8,6 +8,7 @@
     --site-brand: #c4474b;
     --site-brand-strong: #9f2f36;
     --site-shadow: 0 12px 28px rgba(53, 43, 35, 0.08);
+    --site-display: "Archivo", "Franklin Gothic Medium", sans-serif;
     --site-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
 }
 
@@ -31,8 +32,22 @@ h5,
 h6,
 .navbar .navbar-brand,
 .home .post-link {
-    font-family: "Archivo Black", "Franklin Gothic Medium", sans-serif;
-    letter-spacing: 0.01em;
+    font-family: var(--site-display);
+    font-weight: 650;
+    letter-spacing: -0.005em;
+}
+
+/* Weight steps carry the hierarchy: display > section > sub-section. */
+h1,
+.navbar .navbar-brand {
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+h2,
+.home .post-link {
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 a {
@@ -66,8 +81,7 @@ a:focus {
 }
 
 .navbar .navbar-brand {
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
 }
 
 .navbar .nav-link {
@@ -494,6 +508,8 @@ a:focus {
 
 .post .archive-item h2,
 .post .archive-item h3 {
+    font-weight: 650;
+    letter-spacing: 0;
     text-wrap: pretty;
     font-size: 1.15rem;
     line-height: 1.3;
@@ -566,7 +582,8 @@ a:focus {
 }
 
 .not-found-code {
-    font-family: "Archivo Black", sans-serif;
+    font-family: var(--site-display);
+    font-weight: 800;
     font-size: clamp(4rem, 12vw, 6rem);
     line-height: 1;
     color: var(--site-brand);
